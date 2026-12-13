@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#087f78"><title>P’Nata – Petualangan Huruf Hijaiyah</title>
+<meta name="description" content="Game edukasi huruf Hijaiyah P’Nata. Belajar nama 29 huruf dengan audio dan permainan mencocokkan."><meta name="generator" content="P’Nata Visual Finalization Tahap 9">
+<style>
+:root{--teal:#087f78;--deep:#075c58;--green:#15966f;--gold:#f4b82f;--cream:#fff5dc;--ink:#174b46;--shadow:0 12px 30px #064e4630}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink)}body{background:linear-gradient(145deg,#d9f4e9,#fff4d7 65%,#d8f0e9);padding:12px}
+button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:4px solid #ffcf55;outline-offset:3px}.app{width:min(100%,1120px);margin:0 auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 auto 10px;max-width:1100px}.brand{font-weight:900;color:var(--deep);font-size:clamp(.9rem,2.5vw,1.15rem)}.score{background:#fff;border:2px solid #f5d78a;border-radius:30px;padding:7px 15px;font-weight:900;white-space:nowrap}.screen{display:none}.screen.active{display:block}.artboard{position:relative;margin:0 auto;overflow:hidden;border-radius:16px;box-shadow:var(--shadow);background:#f9edce;isolation:isolate}.artboard img{display:block;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}.home-board{width:min(100%,665px);aspect-ratio:665/540}.map-board{width:100%;aspect-ratio:866/540}.learn-board{width:min(100%,600px);aspect-ratio:359/330}.match-board{width:min(100%,650px);aspect-ratio:377/330}.quiz-board{width:min(100%,650px);aspect-ratio:366/330}.win-board{width:min(100%,650px);aspect-ratio:386/330}
+.hit{position:absolute;z-index:4;background:transparent;border:0;border-radius:14px}.hit:focus-visible{outline:4px solid #ffcf55;background:#ffffff22}.home-start{left:33.5%;top:71.5%;width:35%;height:14%}.home-learn{left:24%;top:87%;width:27%;height:10%}.home-help{left:56%;top:87%;width:25%;height:10%}.map-home{left:2%;top:3%;width:9%;height:14%}.map-mission{top:44%;height:25%;width:15%}.map-mission:disabled{pointer-events:none;cursor:not-allowed;filter:grayscale(1);opacity:.38}.map-m1{left:6%}.map-m2{left:26%}.map-m3{left:46%}.map-m4{left:66%}.map-m5{left:86%;width:13%}
+.map-total-stars{position:absolute;z-index:6;right:1.5%;top:3.5%;width:7%;height:8%;display:grid;place-items:center;border-radius:50%;background:#075c58;color:#fff8dc;font-size:clamp(12px,2.5vw,22px);font-weight:1000;text-shadow:0 1px 2px #003e38;pointer-events:none}
+.map-star{position:absolute;top:0;left:0;z-index:6;width:33%;height:100%;display:grid;place-items:center;color:#f7bd32;font-size:clamp(13px,2.6vw,23px);line-height:1;text-shadow:0 1px 0 #8b5b18,0 0 2px #fff2c6;pointer-events:none;opacity:0;transform:scale(.7);transition:opacity .18s ease,transform .18s ease}
+.map-star.earned{opacity:1;transform:scale(1)}
+.map-stars-m1,.map-stars-m2,.map-stars-m3,.map-stars-m4,.map-stars-m5{position:absolute;width:8.6%;height:5.5%;pointer-events:none}.map-stars-m1{left:8.38%;top:61.69%}.map-stars-m2{left:28.82%;top:60.03%}.map-stars-m3{left:47.64%;top:55.21%}.map-stars-m4{left:65.89%;top:61.69%}.map-stars-m5{left:84.48%;top:59.66%}
+.map-stars-m1 .map-star:nth-child(2),.map-stars-m2 .map-star:nth-child(2),.map-stars-m3 .map-star:nth-child(2),.map-stars-m4 .map-star:nth-child(2),.map-stars-m5 .map-star:nth-child(2){left:33%}
+.map-stars-m1 .map-star:nth-child(3),.map-stars-m2 .map-star:nth-child(3),.map-stars-m3 .map-star:nth-child(3),.map-stars-m4 .map-star:nth-child(3),.map-stars-m5 .map-star:nth-child(3){left:66%}
+
+.learn-letter{position:absolute;left:29%;top:25%;width:43%;height:33%;display:grid;place-items:center;background:#fff2d4;border-radius:22px;color:#087f78;font-family:"Noto Naskh Arabic","Amiri","Times New Roman",serif;font-size:clamp(3.5rem,13vw,7rem);line-height:1;direction:rtl;text-shadow:0 1px 0 #fff}.learn-name{position:absolute;left:31%;top:58%;width:40%;height:13%;display:grid;place-items:center;background:#fff2d4;border-radius:12px;color:#08745d;font-weight:1000;font-size:clamp(1.25rem,4vw,2rem)}.learn-audio{left:25%;top:72%;width:50%;height:12%;background:linear-gradient(#1ca96c,#08765c);border:2px solid #d4f29b;border-radius:30px;color:#fff;font-size:clamp(.68rem,1.8vw,.95rem);font-weight:900;box-shadow:0 3px 0 #075443}.learn-audio::after{content:"🔊 Dengar Nama"}.learn-prev{left:5%;top:84%;width:15%;height:13%}.learn-next{right:5%;top:84%;width:15%;height:13%}.learn-back{left:2.5%;top:3%;width:12%;height:14%;display:grid;place-items:center;background:linear-gradient(180deg,#1ba879,#08745f);border:3px solid #f6d47a;border-radius:50%;box-shadow:0 3px 0 #075447,0 0 0 2px #fff2c9;color:#fff;font-size:clamp(1.35rem,4vw,2.15rem);font-weight:1000;line-height:1}.learn-back::before{content:"←";text-shadow:0 1px 2px #064e46}.learn-dots{position:absolute;left:32%;bottom:5%;width:37%;font-size:clamp(7px,1.5vw,12px);text-align:center;color:#fff;pointer-events:none}
+.match-target{position:absolute;left:5%;top:13%;width:90%;height:19%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.25em .45em;padding:4px 12px;background:#fff0d2;border:2px solid #e7bd72;border-radius:14px;font-weight:900;font-size:clamp(1rem,2.7vw,1.35rem);color:#45331a;text-align:center;line-height:1.2}.match-target .prompt-arabic{display:inline-block;font-family:"Noto Naskh Arabic","Amiri","Times New Roman",serif;font-size:clamp(2rem,5vw,2.8rem);font-weight:900;line-height:1.1;direction:rtl;color:#075f55;padding:0 .08em}.match-cards{position:absolute;left:16%;right:16%;top:36%;bottom:18%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4% 4%}.choice{border:2px solid #d8aa5d;border-radius:14px;background:linear-gradient(#fffdf6,#ffedcf);box-shadow:0 3px 0 #b8873b;color:#111;font-family:"Noto Naskh Arabic","Amiri","Times New Roman",serif;font-size:clamp(2.15rem,6.5vw,4rem);display:grid;place-items:center;min-width:0}.choice.correct{background:#d8f8df;border:3px solid #28ad47;box-shadow:0 0 0 3px #b9f4bd}.choice.wrong{background:#ffe0d8;border-color:#d85d43}.choice:disabled{cursor:default}.match-back{left:0;top:0;width:16%;height:15%}.feedback{position:absolute;left:13%;right:13%;bottom:0;min-height:1.5em;text-align:center;font-size:clamp(.65rem,1.8vw,.95rem);font-weight:900;color:#075c58;pointer-events:none}.next-match{position:absolute;right:4%;bottom:2%;z-index:6;background:linear-gradient(#ffdc63,#f5a51d);border:2px solid #fff0b0;border-radius:20px;padding:6px 12px;font-weight:900;box-shadow:0 3px 0 #9d650b}.screen-note{display:none}.modal{position:fixed;inset:0;background:#073f3bc9;z-index:20;display:none;place-items:center;padding:18px}.modal.open{display:grid}.modal-card{width:min(92vw,440px);background:#fff8e8;border:4px solid #e6b84e;border-radius:24px;padding:24px;text-align:center;box-shadow:0 20px 60px #002f2c66}.modal-card h2{margin-top:0;color:#075c58}.modal-card button{margin-top:12px;background:linear-gradient(#ffdc63,#f5a51d);padding:11px 24px;border-radius:18px;font-weight:900}
+.settings-card .settings-toggle{width:100%;display:flex;align-items:center;gap:14px;margin:12px 0;padding:12px 16px;text-align:left;border:2px solid #e7c36f;border-radius:16px;background:linear-gradient(#fffdf5,#ffedcf);color:#174b46;box-shadow:0 3px 0 #d2aa58}
+.settings-toggle .settings-icon{width:38px;height:38px;display:grid;place-items:center;font-size:1.6rem;border-radius:50%;background:#dff4e9}
+.settings-toggle strong,.settings-toggle small{display:block}.settings-toggle small{font-size:.82rem;font-weight:800;color:#08745d;margin-top:2px}
+.settings-toggle[aria-pressed="false"]{opacity:.68;background:#f0eadc}
+
+/* Identitas resmi P’Nata */
+.home-brand-logo{position:absolute;z-index:5;left:32.5%;top:14%;width:35%;height:11%;padding:2px;object-fit:contain;background:rgba(255,244,218,.96);border:2px solid #ebb84b;border-radius:14px;box-shadow:0 3px 8px #073d3540;pointer-events:none}
+.brand-watermark{position:absolute;z-index:3;width:clamp(24px,5.2%,38px);height:auto;object-fit:contain;opacity:.30;pointer-events:none;user-select:none}
+.wm-home{right:2.5%;bottom:2.5%;width:6.5%}
+.wm-map{left:2.5%;bottom:2.5%;width:5.5%}
+.wm-learn{right:3%;top:3%;width:5.5%}
+.wm-match{right:3%;bottom:3%;width:5.5%}
+.wm-quiz{left:3%;bottom:3%;width:5.5%}
+.wm-win{right:3%;top:3%;width:5.5%}
+.mission-back{left:2.5%;top:3%;width:12%;height:14%;display:grid;place-items:center;background:linear-gradient(180deg,#1ba879,#08745f);border:3px solid #f6d47a;border-radius:50%;box-shadow:0 3px 0 #075447,0 0 0 2px #fff2c9;color:#fff;font-size:clamp(1.35rem,4vw,2.15rem);font-weight:1000;line-height:1;z-index:6}
+.mission-back::before{content:none}
+.learn-name{left:34%;width:34%;height:12%;}
+.match-target{left:14%;width:72%;z-index:3;}
+.match-clean-layer{position:absolute;z-index:1;left:13%;top:28.5%;width:74%;height:60%;border-radius:19px;background:linear-gradient(180deg,#fff7e6 0%,#ffefd2 100%);box-shadow:inset 0 0 0 1px #f0d7a8;pointer-events:none}
+.match-cards{left:18%;right:18%;top:37%;bottom:19%;z-index:2;gap:4% 4%}
+.match-back{z-index:6}
+.match-cards .choice{position:relative;z-index:2}
+.feedback{z-index:6}
+.next-match{z-index:7}
+
+
+/* Misi 3 – Hutan Tebak Suara */
+.quiz-back{left:2.5%;top:3%;width:12%;height:14%}
+.quiz-panel{position:absolute;z-index:1;left:12%;right:12%;top:35%;bottom:11%;border-radius:18px;background:linear-gradient(180deg,#fff8e9 0%,#ffefd2 100%);box-shadow:inset 0 0 0 1px #f0d7a8;pointer-events:none}
+.quiz-instruction{position:absolute;z-index:3;left:13%;right:13%;top:36.5%;height:9%;display:grid;place-items:center;padding:2px 8px;border-radius:12px;background:#fff4dd;color:#49351b;font-weight:900;text-align:center;font-size:clamp(.72rem,2.1vw,1.08rem);line-height:1.12}
+.quiz-audio{position:absolute;z-index:5;left:42%;top:20%;width:16%;height:15%;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#20b77d,#08765e);border:3px solid #f7d878;box-shadow:0 3px 0 #075447,0 0 0 2px #fff3c9;color:#fff;font-size:clamp(1.25rem,4vw,2.2rem)}
+.quiz-audio:active{transform:translateY(1px)}
+.quiz-audio::before{content:"🔊"}
+.quiz-audio.playing{animation:quizPulse .75s ease-in-out infinite alternate}
+@keyframes quizPulse{from{box-shadow:0 3px 0 #075447,0 0 0 2px #fff3c9}to{box-shadow:0 3px 0 #075447,0 0 0 7px #f7d87888}}
+.quiz-progress{position:absolute;z-index:5;right:4%;top:4%;min-width:12%;padding:3px 8px;border-radius:20px;background:linear-gradient(#145f54,#06483f);border:2px solid #f4ce66;color:#fff;font-weight:1000;text-align:center;font-size:clamp(.68rem,1.8vw,.95rem);box-shadow:0 2px 0 #063c35}
+.quiz-choices{position:absolute;z-index:3;left:15%;right:15%;top:47%;bottom:15%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5% 6%}
+.quiz-choice{font-size:clamp(2.1rem,6.8vw,4rem);border-radius:14px;min-height:0}
+.quiz-feedback{position:absolute;z-index:6;left:13%;right:13%;bottom:2.5%;min-height:8%;display:grid;place-items:center;text-align:center;font-weight:1000;color:#075c58;font-size:clamp(.68rem,1.9vw,.95rem);line-height:1.1;pointer-events:none}
+.quiz-next{position:absolute;z-index:7;right:4%;bottom:2%;background:linear-gradient(#ffdc63,#f5a51d);border:2px solid #fff0b0;border-radius:20px;padding:6px 12px;font-weight:1000;box-shadow:0 3px 0 #9d650b;font-size:clamp(.68rem,1.8vw,.95rem)}
+.quiz-complete{position:absolute;z-index:10;inset:0;display:none;place-items:center;padding:8%;background:#073f3bd9}
+.quiz-complete.open{display:grid}
+.quiz-complete-card{width:min(88%,430px);padding:clamp(16px,4vw,28px);border:4px solid #e8bd54;border-radius:24px;background:linear-gradient(#fff9e9,#ffedc9);box-shadow:0 12px 30px #002f2c70;text-align:center;color:#174b46}
+.quiz-complete-card h2{margin:0 0 8px;color:#08745d;font-size:clamp(1.2rem,4vw,2rem)}
+.quiz-complete-card .quiz-result-score{font-size:clamp(1.6rem,5vw,2.5rem);font-weight:1000;color:#a96c0a;margin:6px 0}
+.quiz-complete-card p{margin:6px 0 14px;font-size:clamp(.78rem,2vw,1rem);font-weight:700}
+.quiz-complete-card button{margin:4px;background:linear-gradient(#ffdc63,#f5a51d);border:2px solid #fff0b0;border-radius:18px;padding:9px 16px;font-weight:1000;box-shadow:0 3px 0 #9d650b}
+.quiz-choice.correct{background:#d8f8df;border:3px solid #28ad47;box-shadow:0 0 0 3px #b9f4bd}
+.quiz-choice.wrong{background:#ffe0d8;border-color:#d85d43}
+.quiz-choice:disabled{cursor:default}
+.win-result{position:absolute;z-index:10;inset:0;display:none;place-items:center;padding:7%;background:#073f3bc9}.win-result.open{display:grid}.win-result-card{width:min(88%,430px);padding:clamp(16px,4vw,28px);border:4px solid #e8bd54;border-radius:24px;background:linear-gradient(#fff9e9,#ffedc9);box-shadow:0 12px 30px #002f2c70;text-align:center;color:#174b46}.win-result-card h2{margin:0 0 8px;color:#08745d;font-size:clamp(1.2rem,4vw,2rem)}.win-result-score{font-size:clamp(1.6rem,5vw,2.5rem);font-weight:1000;color:#a96c0a;margin:6px 0}.win-result-card p{margin:6px 0 14px;font-size:clamp(.78rem,2vw,1rem);font-weight:700}.win-result-card button{margin:4px;background:linear-gradient(#ffdc63,#f5a51d);border:2px solid #fff0b0;border-radius:18px;padding:9px 16px;font-weight:1000;box-shadow:0 3px 0 #9d650b}.hit,.quiz-audio,.quiz-choice,.choice,.next-match,.quiz-next{touch-action:manipulation}
+
+@media(max-width:520px){body{padding:5px}.topbar{margin-bottom:6px}.artboard{border-radius:9px}.screen-note{font-size:.75rem}.match-cards{gap:4%}.choice{border-radius:10px}.score{padding:6px 10px}}
+@media(orientation:landscape) and (max-height:560px){body{padding:4px}.app{max-width:calc(100vh * 1.55)}.topbar{margin-bottom:4px}.home-board,.map-board,.learn-board,.match-board,.quiz-board,.win-board{max-height:calc(100vh - 44px);width:auto;height:calc(100vh - 44px);max-width:100%}}
+
+/* FIX TAHAP 2: batasi ukuran gambar overlay.
+   Selector .artboard img sebelumnya lebih spesifik daripada .home-brand-logo
+   dan .brand-watermark, sehingga aturan width/height overlay tidak berlaku. */
+.artboard img.home-brand-logo{
+  display:block;
+  width:35%;
+  height:11%;
+  object-fit:contain;
+}
+.artboard img.brand-watermark{
+  display:block;
+  height:auto;
+  object-fit:contain;
+}
+.artboard img.wm-home{width:6.5%}
+.artboard img.wm-map{width:5.5%}
+.artboard img.wm-learn{width:5.5%}
+.artboard img.wm-match{width:5.5%}
+.artboard img.wm-quiz{width:5.5%}
+.artboard img.wm-win{width:5.5%}
+
+
+/* ===== FINALISASI VISUAL TAHAP 3 ===== */
+/* Beranda: pertahankan ikon gear asli dan jadikan tombol pengaturan. */
+.home-settings{right:2.5%;top:2.5%;width:11%;height:14%;z-index:9;border-radius:50%;}
+/* Watermark kecil dan lembut hanya pada halaman isi. */
+.brand-watermark{opacity:.38;z-index:4}
+.wm-map{left:2.5%;bottom:2.5%;width:5.5%}
+.wm-learn{right:3%;top:3%;width:5.5%}
+.wm-match{right:3%;bottom:3%;width:5.5%}
+.wm-quiz{left:3%;bottom:3%;width:5.5%}
+.wm-win{right:3%;top:3%;width:5.5%}
+/* Tombol navigasi: tidak menggambar tombol baru di atas mockup. */
+.mission-back{
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;color:transparent!important;padding:0!important;
+}
+.mission-back::before{content:none!important}
+.match-back{left:1.5%;top:1.5%;width:13%;height:17%;z-index:8}
+.quiz-back{left:1.5%;top:1.5%;width:13%;height:17%;z-index:8}
+/* Tombol Back sudah menyatu di learn.webp.
+   Elemen ini hanya menjadi area klik transparan di atas tombol pada mockup. */
+.learn-back{
+  left:4%;top:4%;width:10.5%;height:12%;z-index:8;
+  background:transparent!important;background-image:none!important;
+  border:0!important;border-radius:0!important;
+  clip-path:none!important;box-shadow:none!important;
+  color:transparent!important;padding:0!important;
+}
+/* Gerbang Hijaiyah: area huruf digeser agar tidak menutupi speaker asli pada mockup. */
+.learn-letter{left:34%;width:38%;top:25%;height:31%;z-index:3}
+.learn-name{left:34%;width:38%;height:12%;z-index:3}
+.learn-audio{
+  left:12%;top:41%;width:20%;height:22%;z-index:7;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;color:transparent!important;
+}
+.learn-audio::after{content:none!important}
+/* Lembah Pasangan: panel bersih menutup ilustrasi kartu/glow bawaan mockup. */
+.match-clean-layer{
+  left:11%;right:11%;top:27%;bottom:13%;width:auto;height:auto;
+  z-index:1;border-radius:20px;
+  background:linear-gradient(180deg,#fff7e6 0%,#ffefd2 100%);
+  box-shadow:inset 0 0 0 1px #f0d7a8;
+}
+.match-cards{z-index:2}
+.match-target{z-index:3}
+/* Hutan Tebak Suara: tombol suara menjadi hotspot transparan di atas speaker asli. */
+.quiz-audio{
+  left:41%;top:18%;width:18%;height:20%;z-index:7;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;color:transparent!important;
+}
+.quiz-audio::before{content:none!important}
+.quiz-progress{
+  right:2.5%;top:2.4%;width:22%;height:11.5%;min-width:0;padding:0 4px;
+  display:grid;place-items:center;z-index:8;border-radius:20px;
+  background:linear-gradient(180deg,#0d9387 0%,#08766d 100%);
+  border:2px solid #f4ce66;color:#fff8df;
+  font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;
+  font-weight:1000;font-size:clamp(.72rem,1.9vw,1rem);
+  letter-spacing:.01em;text-shadow:0 1px 1px #07564f;
+  box-shadow:0 2px 0 #07564f;
+}
+/* Layar hasil: gunakan tombol Beranda dan Main Lagi yang memang tercetak pada mockup kemenangan. */
+.win-result{background:transparent;inset:0;padding:0;z-index:10}
+.win-result-card{
+  position:absolute;left:26%;top:41%;width:48%;height:40%;
+  padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;
+}
+.win-result-card h2,.win-result-card p{display:none}
+.win-result-score{
+  position:absolute;left:3%;top:8%;width:94%;height:70%;
+  display:grid;place-items:center;margin:0;padding:0;
+  color:#6f4310;font-size:clamp(1.05rem,3.5vw,2rem);
+  background:linear-gradient(180deg,#fff0c2 0%,#f6d995 100%);
+  border-radius:10px;text-shadow:0 1px 0 #fff5d8;
+  font-weight:1000;line-height:1.15;text-align:center;
+}
+.win-result-card button{
+  position:absolute;top:88%;height:48%;width:58%;
+  margin:0;padding:0;border:0;border-radius:0;
+  background:transparent!important;box-shadow:none!important;
+  color:transparent!important;font-size:0!important;
+}
+.win-result-card button:first-of-type{left:-12%}
+.win-result-card button:last-of-type{right:-12%}
+
+
+/* Misi 4 – Jembatan Urutan: antarmuka mandiri, responsif, tanpa karakter manusia/hewan. */
+.order-board{position:relative;isolation:isolate;overflow:hidden;width:min(100%,760px);min-height:min(88vh,690px);margin:0 auto;border:4px solid #e8bd54;border-radius:26px;background:linear-gradient(155deg,#e1f7ed 0%,#fff4d7 56%,#d9f1e7 100%);box-shadow:0 14px 34px #064e4630;padding:clamp(14px,3vw,26px);display:flex;flex-direction:column;gap:12px}
+.order-header{position:relative;z-index:2;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;color:#075c58}.order-header h1{margin:0;font-size:clamp(1.25rem,4vw,2rem);line-height:1.05}.order-header p{margin:4px 0 0;font-weight:800;font-size:clamp(.72rem,2vw,.95rem)}.order-kicker{font-size:.68rem;letter-spacing:.14em;font-weight:1000;color:#a66d0b;margin-bottom:3px}.order-back{width:42px;height:42px;border-radius:50%;border:3px solid #f5d47b;background:linear-gradient(#1ba879,#08745f);color:white;font-size:1.45rem;font-weight:1000;box-shadow:0 3px 0 #075447}.order-badge{padding:8px 12px;border-radius:20px;background:#075c58;color:#fff8df;font-weight:1000;white-space:nowrap}.order-progress{height:10px;background:#d5e8d8;border-radius:20px;overflow:hidden;position:relative;z-index:2}.order-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#16a36e,#f4b82f);border-radius:20px;transition:width .25s ease}
+.order-scene{position:absolute;z-index:0;left:0;right:0;bottom:0;height:34%;overflow:hidden;background:linear-gradient(180deg,#b8e7df 0%,#53b9b0 48%,#198d88 100%)}.order-river{position:absolute;inset:22% -8% -15%;background:repeating-linear-gradient(170deg,transparent 0 18px,#ffffff38 19px 22px,transparent 23px 42px)}.bridge-deck{position:absolute;left:-4%;right:-4%;top:43%;height:15%;background:linear-gradient(#f9dfa1,#d79d42);border-top:5px solid #fff0c4;border-bottom:5px solid #a76d25;transform:perspective(180px) rotateX(5deg);box-shadow:0 7px 10px #064e4640}.bridge-rail{position:absolute;left:7%;right:7%;height:7px;border-radius:10px;background:#9a682d;border:2px solid #fbe2a6}.bridge-rail-top{top:24%}.bridge-rail-bottom{top:66%}.bridge-posts{position:absolute;left:10%;right:10%;top:23%;height:48%;display:flex;justify-content:space-between}.bridge-posts i{display:block;width:8px;height:100%;background:linear-gradient(90deg,#9a682d,#f7d98f,#9a682d);border-radius:5px}
+.order-play-area{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px;flex:1;padding:clamp(12px,2.5vw,20px);border:2px solid #e8c77e;border-radius:22px;background:#fff9ebed;box-shadow:0 5px 16px #064e4614}.order-instruction{width:100%;padding:clamp(10px,2vw,16px) clamp(12px,3vw,22px);border:3px solid #e8bd54;border-radius:20px;background:linear-gradient(135deg,#0c9b7b,#05685e);box-shadow:0 4px 0 #9b6b25;color:#fff9e8;text-align:center;font-weight:1000;font-size:clamp(.88rem,2.4vw,1.15rem);text-shadow:0 1px 2px #064e46}.order-slots{display:flex;flex-direction:row-reverse;justify-content:center;align-items:center;gap:clamp(5px,1.5vw,12px);flex-wrap:nowrap;min-height:clamp(68px,12vw,88px);width:100%;padding:10px;border-radius:20px;background:linear-gradient(145deg,#fff8e7,#f8e3b8);border:3px solid #d9a847;box-shadow:inset 0 0 0 2px #fff4d7,0 3px 0 #b78332}.order-slot{width:clamp(38px,8.5vw,66px);flex:0 1 66px;min-width:0;height:clamp(52px,9.5vw,72px);display:grid;place-items:center;border-radius:16px;border:2px solid #dfb65e;background:linear-gradient(#fffdf7,#ffefcf);box-shadow:inset 0 0 0 2px #fff5df,0 3px 0 #c48b32;color:#08745d;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:clamp(1.7rem,5vw,2.5rem);font-weight:900}.order-slot.filled{border-style:solid;border-color:#2da36e;background:#e0f6e8;box-shadow:0 2px 0 #9ccfb0}.order-feedback{min-height:1.5em;text-align:center;font-weight:900;color:#08745d;font-size:clamp(.75rem,2vw,.95rem)}.order-feedback.wrong{color:#b94c35}.order-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1.5vw,10px);width:100%;margin-top:auto}.order-choice{min-width:0;min-height:clamp(58px,10vw,78px);padding:5px 2px;border:2px solid #d8aa5d;border-radius:13px;background:linear-gradient(#fffdf6,#ffedcf);box-shadow:0 3px 0 #b8873b;color:#075c58;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}.order-choice .glyph{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:clamp(1.55rem,4.5vw,2.2rem);font-weight:900;line-height:1.05}.order-choice .name{font-size:clamp(.55rem,1.5vw,.72rem);font-weight:900;color:#795b2d}.order-choice:disabled{opacity:.35;filter:grayscale(.65);box-shadow:none}.order-choice:focus-visible{outline:3px solid #087f78;outline-offset:2px}.order-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:auto;padding:8px 0 2px}.order-hint,.order-check,.order-next,.order-finish-card button{border:2px solid #fff0b0;border-radius:22px;padding:9px clamp(12px,2.5vw,22px);background:linear-gradient(#ffdc63,#f5a51d);font-weight:1000;color:#49351b;box-shadow:0 3px 0 #9d650b;font-size:clamp(.72rem,1.8vw,.95rem)}.order-hint{background:linear-gradient(#e7f7ef,#bfe8d6);border-color:#fff3c7;color:#075c58;box-shadow:0 3px 0 #6caa8f}.order-check{background:linear-gradient(#ffdc63,#f5a51d)}.order-next{align-self:auto}.order-check:disabled{opacity:.5;filter:grayscale(.35);box-shadow:none}.order-hint:focus-visible,.order-check:focus-visible,.order-next:focus-visible{outline:3px solid #087f78;outline-offset:2px}@media(max-width:430px){.order-actions{gap:7px}.order-hint,.order-check,.order-next{padding:8px 11px}.order-play-area{gap:9px}.order-choices{grid-template-columns:repeat(5,minmax(0,1fr))}}.order-watermark{position:absolute;right:12px;bottom:12px;width:38px;height:38px;object-fit:contain;opacity:.32;z-index:3;pointer-events:none}.order-finish{position:absolute;z-index:5;inset:0;display:grid;place-items:center;padding:18px;background:#073f3bd9}.order-finish-card{width:min(92%,470px);padding:clamp(18px,4vw,30px);border:4px solid #e8bd54;border-radius:24px;background:linear-gradient(#fff9e9,#ffedc9);text-align:center;box-shadow:0 12px 30px #002f2c70;color:#174b46}.order-finish-star{font-size:clamp(1.5rem,5vw,2.3rem);color:#e9a91e;text-shadow:0 2px #8b5b18}.order-finish-card h2{margin:8px 0;color:#08745d;font-size:clamp(1.2rem,4vw,1.8rem)}.order-finish-card p{font-weight:800}.order-finish-score{font-size:1.5rem;font-weight:1000;color:#a96c0a;margin:10px}.order-finish-card button{margin:5px}.order-finish-card .order-replay{background:linear-gradient(#fffdf6,#ffedcf)}
+@media(max-width:520px){.order-board{min-height:calc(100vh - 76px);padding:11px;border-width:3px;border-radius:18px;gap:9px}.order-header{gap:8px}.order-back{width:36px;height:36px}.order-play-area{padding:10px;gap:9px}.order-choices{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.order-choice{border-radius:9px}.order-scene{height:27%}}
+@media(max-width:360px){.order-header p{font-size:.66rem}.order-choice .name{font-size:.5rem}.order-slot{width:38px;height:44px}}
+
+@keyframes orderShake{0%,100%{transform:translateX(0)}30%{transform:translateX(-4px)}70%{transform:translateX(4px)}}.order-shake{animation:orderShake .2s ease}
+
+/* TAHAP 12 — visual Misi 4 diselaraskan dengan mockup Jembatan Urutan */
+#order.screen{padding:clamp(6px,1.4vw,18px);align-items:center;justify-content:center;overflow:auto}
+#order .order-board{
+ width:min(100%,1320px);min-height:min(88vh,820px);margin:auto;padding:clamp(16px,2.4vw,30px);
+ border:5px solid #e8bd54;border-radius:30px;overflow:hidden;
+ background:
+  radial-gradient(ellipse at 14% 44%,#83d66b 0 11%,transparent 29%),
+  radial-gradient(ellipse at 86% 42%,#70ca64 0 12%,transparent 30%),
+  linear-gradient(180deg,#25b9ed 0%,#a9e8f5 29%,#8bd46b 54%,#d9f2a1 67%,#31b9c2 100%);
+ box-shadow:0 16px 38px #064e4640;gap:clamp(10px,1.6vw,18px)
+}
+#order .order-board:before,#order .order-board:after{content:"";position:absolute;z-index:0;pointer-events:none}
+#order .order-board:before{left:-4%;right:-4%;top:28%;height:25%;background:radial-gradient(ellipse at 18% 100%,#279d59 0 23%,transparent 24%),radial-gradient(ellipse at 78% 100%,#238e56 0 27%,transparent 28%),linear-gradient(180deg,transparent 0 38%,#78c957 39% 100%);opacity:.9}
+#order .order-board:after{left:0;right:0;bottom:0;height:25%;background:linear-gradient(180deg,transparent,#1ab9d5 40%,#078ca7);opacity:.88}
+#order .order-header{z-index:3;grid-template-columns:64px 1fr auto;gap:clamp(8px,1.5vw,18px);padding:0 4px;color:#fff;text-align:center}
+#order .order-header>div:nth-child(2){padding:clamp(10px,1.6vw,18px) 18px;border:4px solid #e9b846;border-radius:24px;background:linear-gradient(180deg,#0b9e7c,#05685d);box-shadow:0 5px 0 #8e5f1d,inset 0 0 0 2px #fff0bd}
+#order .order-kicker{display:none}
+#order .order-header h1{font-size:clamp(1.45rem,4vw,2.65rem);color:#fff9e9;text-shadow:0 2px 3px #064e46}
+#order .order-header p{display:block;margin:clamp(8px,1.4vw,16px) auto 0;width:min(92%,760px);padding:clamp(10px,1.8vw,18px);border:4px solid #e8bd54;border-radius:20px;background:linear-gradient(180deg,#fff8df,#ffe6a9);box-shadow:0 4px 0 #a96d20;color:#075c58;font-size:clamp(.92rem,2.2vw,1.35rem);line-height:1.2}
+#order .order-back{width:clamp(48px,6vw,78px);height:clamp(48px,6vw,78px);border:4px solid #f8df91;background:linear-gradient(#1bb58c,#08745f);box-shadow:0 4px 0 #075447;font-size:clamp(1.5rem,3vw,2.2rem)}
+#order .order-badge{padding:10px 16px;border:3px solid #e9bf5a;border-radius:20px;background:linear-gradient(#0b9e7c,#05685d);box-shadow:0 4px 0 #85591e;color:#fff9df;font-size:clamp(.8rem,1.5vw,1rem)}
+#order .order-progress{height:10px;z-index:3;background:#fff2c9aa;border:1px solid #fff6d6}
+#order .order-scene{z-index:1;bottom:18%;height:39%;left:-2%;right:-2%;border-top:5px solid #f3d17e;background:linear-gradient(180deg,#b3eff1 0%,#27c0d2 58%,#058da9 100%);overflow:visible}
+#order .order-river{inset:45% -8% -18%;background:repeating-linear-gradient(170deg,transparent 0 22px,#ffffff55 23px 26px,transparent 27px 52px)}
+#order .bridge-deck{top:18%;height:29%;background:linear-gradient(#ffe7b2,#d59a42);border-top:6px solid #fff1cb;border-bottom:7px solid #9b6424;box-shadow:0 9px 14px #064e4650}
+#order .bridge-rail{height:9px;background:#a36d2e;border:3px solid #ffe9b2}
+#order .bridge-rail-top{top:7%}#order .bridge-rail-bottom{top:52%}
+#order .bridge-posts{top:6%;height:49%}
+#order .bridge-posts i{width:12px;border:2px solid #a66e2a}
+#order .order-play-area{z-index:3;flex:1;justify-content:flex-start;gap:clamp(12px,2vw,22px);padding:clamp(10px,2vw,22px);border:0;border-radius:0;background:transparent;box-shadow:none}
+#order .order-instruction{width:min(92%,900px);margin:0 auto;padding:clamp(10px,1.7vw,16px) clamp(14px,2vw,24px);border:4px solid #f1c95d;border-radius:24px;background:linear-gradient(180deg,#0da27e,#05695e);box-shadow:0 5px 0 #95651f,inset 0 0 0 2px #fff2c7;color:#fffbea;text-align:center;font-size:clamp(.95rem,2.2vw,1.35rem);text-shadow:0 2px 2px #064e46}
+#order .order-slots{width:min(90%,850px);min-height:clamp(86px,15vh,145px);margin:0 auto;padding:clamp(8px,1.3vw,16px);gap:clamp(8px,1.5vw,18px);border:5px solid #e5b74f;border-radius:26px;background:linear-gradient(145deg,#fff8e4,#f5d99c);box-shadow:0 6px 0 #a36d2c,inset 0 0 0 3px #fff4d4}
+#order .order-slot{width:clamp(48px,8.5vw,104px);height:clamp(58px,11vh,112px);border:3px solid #e4b957;border-radius:22px;background:linear-gradient(#fffdf3,#ffeac0);box-shadow:0 4px 0 #b78131,inset 0 0 0 3px #fff7df;color:#075e58;font-size:clamp(2rem,5.5vw,3.5rem)}
+#order .order-slot.filled{border-color:#299c67;background:linear-gradient(#f0fff1,#c8f0d1)}
+#order .order-feedback{min-height:1.2em;color:#075c58;font-size:clamp(.78rem,1.7vw,1rem);text-shadow:0 1px #fff}
+#order .order-choices{width:min(92%,980px);grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.4vw,18px);padding:clamp(12px,1.8vw,22px);margin:0 auto;border:5px solid #e8b94f;border-radius:28px;background:linear-gradient(145deg,#fff8e5,#f7dfaa);box-shadow:0 6px 0 #9e6925,inset 0 0 0 3px #fff4d5}
+#order .order-choice{min-height:clamp(66px,12vh,112px);padding:6px 3px;border:3px solid #e1b452;border-radius:20px;background:linear-gradient(#fffdf3,#ffe9bd);box-shadow:0 5px 0 #ad792d,inset 0 0 0 2px #fff6df;color:#075c58}
+#order .order-choice .glyph{font-size:clamp(2rem,5vw,3.1rem)}
+#order .order-choice .name{font-size:clamp(.58rem,1.2vw,.8rem);color:#795526}
+#order .order-actions{z-index:4;width:100%;margin-top:auto;justify-content:space-between;gap:14px}
+#order .order-hint,#order .order-check,#order .order-next{min-width:clamp(120px,16vw,210px);min-height:clamp(48px,7vh,68px);padding:10px 18px;border:4px solid #f7dc83;border-radius:28px;background:linear-gradient(#13a987,#05745e);box-shadow:0 5px 0 #064d43;color:#fffbea;font-size:clamp(.82rem,1.7vw,1.1rem);text-shadow:0 1px 2px #064e46}
+#order .order-hint{background:linear-gradient(#14a98a,#08715f)}
+#order .order-check{background:linear-gradient(#16ad78,#08704f)}
+#order .order-next{background:linear-gradient(#f9d76c,#e8a52c);color:#533b18;text-shadow:none}
+#order .order-watermark{right:14px;bottom:14px;width:clamp(32px,4vw,52px);height:auto;opacity:.5}
+@media(max-width:600px){
+ #order.screen{padding:4px;align-items:flex-start}
+ #order .order-board{width:100%;min-height:calc(100dvh - 78px);padding:10px;border-width:3px;border-radius:18px;gap:8px}
+ #order .order-header{grid-template-columns:42px 1fr auto;gap:6px}
+ #order .order-header>div:nth-child(2){padding:7px 5px;border-width:2px;border-radius:14px}
+ #order .order-header h1{font-size:clamp(1rem,4.5vw,1.35rem)}
+ #order .order-header p{width:100%;margin-top:6px;padding:7px 5px;border-width:2px;border-radius:12px;font-size:clamp(.68rem,2.8vw,.85rem)}
+ #order .order-back{width:38px;height:38px;border-width:2px}
+ #order .order-badge{padding:6px 7px;border-width:2px;font-size:.65rem}
+ #order .order-scene{bottom:22%;height:29%}
+ #order .order-play-area{padding:5px 2px;gap:8px}
+ #order .order-instruction{width:100%;padding:8px 7px;border-width:2px;border-radius:14px;font-size:clamp(.72rem,3vw,.9rem)}
+ #order .order-slots{width:100%;min-height:76px;padding:6px;gap:4px;border-width:3px;border-radius:15px}
+ #order .order-slot{width:clamp(38px,15vw,56px);height:58px;border-width:2px;border-radius:12px;font-size:1.9rem}
+ #order .order-choices{width:100%;gap:5px;padding:7px;border-width:3px;border-radius:16px}
+ #order .order-choice{min-height:70px;border-width:2px;border-radius:11px;padding:3px 1px}
+ #order .order-choice .glyph{font-size:clamp(1.5rem,7vw,2.1rem)}
+ #order .order-choice .name{font-size:.52rem}
+ #order .order-actions{gap:6px}
+ #order .order-hint,#order .order-check,#order .order-next{min-width:0;flex:1;min-height:44px;padding:7px 5px;border-width:2px;border-radius:14px;font-size:.68rem}
+ #order .order-watermark{width:28px;right:6px;bottom:6px}
+}
+
+
+/* TAHAP 13 — integrasi visual mockup Order.png sebagai potongan artwork pemandangan; semua kontrol tetap HTML/CSS interaktif */
+#order.screen{padding:clamp(2px,1vw,12px);align-items:center;justify-content:center;overflow:auto}
+#order .order-final-board{position:relative;isolation:isolate;display:block;width:min(100%,1440px);aspect-ratio:1672/941;height:auto;min-height:0;margin:auto;padding:0;overflow:hidden;border:4px solid #e9bd56;border-radius:clamp(12px,1.5vw,24px);background:linear-gradient(180deg,#12b8ec 0%,#a8e8f2 32%,#79cb6b 57%,#14b7cf 100%);box-shadow:0 14px 34px #064e4640}
+#order .order-scene{position:absolute;z-index:0;left:0;right:0;top:25%;bottom:18%;height:auto;overflow:hidden;border:0;background-color:#20b9ce;background-image:linear-gradient(180deg,#ffffff00 0%,#ffffff00 70%,#12b8d3aa 100%),url("assets/mockup/Order.png");background-repeat:no-repeat;background-size:100% 100%,100% 225%;background-position:center,center 62%;pointer-events:none}
+#order .order-back{position:absolute;z-index:8;left:2.2%;top:3%;width:8.2%;aspect-ratio:1;height:auto;padding:0;border:3px solid #f8df91;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#1bb58c,#08745f);box-shadow:0 4px 0 #075447;color:#fff;font-size:clamp(1.3rem,3.5vw,3rem);font-weight:1000;line-height:1}
+#order .order-title{position:absolute;z-index:5;left:29%;top:2.5%;width:42%;min-height:10%;display:grid;place-items:center;padding:1% 2%;border:4px solid #e9b846;border-radius:26px;background:linear-gradient(180deg,#0b9e7c,#05685d);box-shadow:0 5px 0 #8e5f1d,inset 0 0 0 2px #fff0bd;text-align:center}
+#order .order-title h1{margin:0;color:#fff9e9;font-size:clamp(1.05rem,3.2vw,2.8rem);font-weight:1000;line-height:1.1;text-shadow:0 2px 3px #064e46}
+#order .order-star-total{position:absolute;z-index:6;right:2.3%;top:3.3%;width:13.8%;height:8%;display:flex;align-items:center;justify-content:center;gap:10%;border:3px solid #e9bd56;border-radius:30px;background:linear-gradient(#0c756c,#064c4b);box-shadow:0 4px 0 #8e5f1d;color:#fff;font-size:clamp(.9rem,2.3vw,1.9rem);text-shadow:0 2px 2px #064e46}
+#order .order-star-total span{color:#ffcf35;font-size:1.35em;text-shadow:0 2px 1px #8d5d12}
+#order .order-star-total b{font-weight:1000}
+#order .order-round-chip{position:absolute;z-index:6;left:2.5%;top:16%;padding:.35% 1.2%;border:2px solid #e9bd56;border-radius:20px;background:#075e58;color:#fff8df;font-size:clamp(.58rem,1.2vw,.95rem);font-weight:900}
+#order .order-progress{position:absolute;z-index:6;left:24%;top:14%;width:52%;height:1%;margin:0;border:1px solid #fff6d6;border-radius:99px;background:#fff2c9aa;overflow:hidden}
+#order .order-progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#16a36e,#f4b82f);transition:width .25s ease}
+#order .order-instruction{position:absolute;z-index:6;left:28%;top:16.5%;width:44%;min-height:9%;display:grid;place-items:center;margin:0;padding:1% 2%;border:4px solid #e8bd54;border-radius:22px;background:linear-gradient(180deg,#fff8df,#ffe6a9);box-shadow:0 4px 0 #a96d20;color:#075c58;text-align:center;font-size:clamp(.72rem,1.9vw,1.55rem);font-weight:1000;line-height:1.18}
+#order .order-slots{position:absolute;z-index:5;left:20%;top:39%;width:60%;height:17%;min-height:0;margin:0;padding:0;display:flex;flex-direction:row-reverse;flex-wrap:nowrap;justify-content:center;align-items:center;gap:1.25%;border:0;border-radius:0;background:transparent;box-shadow:none}
+#order .order-slot{width:17.5%;height:96%;min-width:0;display:grid;place-items:center;border:3px solid #e4b957;border-radius:22%;background:linear-gradient(#fffdf3ed,#ffeac0ed);box-shadow:0 4px 0 #b78131,inset 0 0 0 3px #fff7df;color:#075e58;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:clamp(1.6rem,4.8vw,4.2rem);font-weight:900}
+#order .order-slot.filled{border-color:#299c67;background:linear-gradient(#f0fff1,#c8f0d1);box-shadow:0 4px 0 #5b9b6d,inset 0 0 0 3px #eaffee}
+#order .order-feedback{position:absolute;z-index:7;left:22%;top:57%;width:56%;min-height:3.5%;margin:0;display:grid;place-items:center;color:#075c58;text-align:center;font-size:clamp(.55rem,1.25vw,1rem);font-weight:1000;text-shadow:0 1px 2px #fff}
+#order .order-feedback.wrong{color:#a93427}
+#order .order-choices{position:absolute;z-index:6;left:17%;bottom:5%;width:66%;height:19%;margin:0;padding:1.1%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.1%;border:4px solid #e8b94f;border-radius:24px;background:linear-gradient(145deg,#fff8e5ed,#f7dfaaed);box-shadow:0 6px 0 #9e6925,inset 0 0 0 3px #fff4d5}
+#order .order-choice{min-width:0;min-height:0;height:100%;padding:3px 1px;border:3px solid #e1b452;border-radius:18px;background:linear-gradient(#fffdf3,#ffe9bd);box-shadow:0 4px 0 #ad792d,inset 0 0 0 2px #fff6df;color:#075c58;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+#order .order-choice .glyph{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:clamp(1.5rem,4.5vw,3.5rem);font-weight:900;line-height:1.05}
+#order .order-choice .name{font-size:clamp(.45rem,.9vw,.78rem);font-weight:900;color:#795526}
+#order .order-choice:disabled{opacity:.38;filter:grayscale(.45);box-shadow:none}
+#order .order-actions{position:absolute;z-index:8;inset:0;display:block;width:100%;height:100%;margin:0;padding:0;pointer-events:none}
+#order .order-hint,#order .order-check,#order .order-next{position:absolute;bottom:3%;width:12%;height:22%;min-width:0;min-height:0;padding:3px;border:4px solid #f7dc83;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(#13a987,#05745e);box-shadow:0 5px 0 #064d43;color:#fffbea;font-size:clamp(.55rem,1.2vw,1rem);font-weight:1000;line-height:1.05;text-align:center;text-shadow:0 1px 2px #064e46;pointer-events:auto}
+#order .order-hint{left:2%;background:linear-gradient(#13a987,#05745e)}
+#order .order-check,#order .order-next{right:2%;background:linear-gradient(#16ad78,#08704f)}
+#order .order-check:disabled{opacity:.55;filter:grayscale(.25);box-shadow:0 3px 0 #064d43}
+#order .order-button-icon{display:block;font-size:clamp(1.1rem,3vw,2.7rem);line-height:1}
+#order .order-next{background:linear-gradient(#f9d76c,#e8a52c);color:#533b18;text-shadow:none}
+#order .order-watermark{position:absolute;z-index:7;right:15%;bottom:2%;width:3.5%;height:auto;object-fit:contain;opacity:.45;pointer-events:none}
+#order .order-finish{position:absolute;z-index:12;inset:0;display:none;place-items:center;padding:5%;background:#073f3bd9}
+#order .order-finish-card{width:min(90%,470px);padding:clamp(18px,4vw,30px);border:4px solid #e8bd54;border-radius:24px;background:linear-gradient(#fff9e9,#ffedc9);text-align:center;box-shadow:0 12px 30px #002f2c70;color:#174b46}
+#order .order-finish-star{font-size:clamp(1.5rem,5vw,2.3rem);color:#e9a91e;text-shadow:0 2px #8b5b18}
+#order .order-finish-card h2{margin:8px 0;color:#08745d;font-size:clamp(1.2rem,4vw,1.8rem)}
+#order .order-finish-card p{font-weight:800}
+#order .order-finish-score{font-size:1.5rem;font-weight:1000;color:#a96c0a;margin:10px}
+#order .order-finish-card button{margin:5px;border:2px solid #fff0b0;border-radius:22px;padding:9px 18px;background:linear-gradient(#ffdc63,#f5a51d);font-weight:1000;color:#49351b;box-shadow:0 3px 0 #9d650b}
+@media(max-width:600px){
+ #order.screen{padding:2px;align-items:center}
+ #order .order-final-board{width:100%;height:calc(100dvh - 76px);min-height:560px;max-height:900px;aspect-ratio:auto;border-width:3px;border-radius:12px}
+ #order .order-back{left:2%;top:2%;width:11%;border-width:2px;font-size:clamp(1.2rem,6vw,2rem)}
+ #order .order-title{left:20%;top:2%;width:60%;min-height:8%;padding:1%;border-width:2px;border-radius:14px}
+ #order .order-title h1{font-size:clamp(1rem,4.6vw,1.45rem)}
+ #order .order-star-total{right:2%;top:11%;width:23%;height:6%;border-width:2px;font-size:clamp(.8rem,3.5vw,1.1rem)}
+ #order .order-round-chip{left:3%;top:12%;font-size:.62rem}
+ #order .order-progress{left:28%;top:19%;width:44%;height:5px}
+ #order .order-instruction{left:10%;top:21%;width:80%;min-height:7%;padding:1.5%;border-width:2px;border-radius:13px;font-size:clamp(.7rem,3vw,.9rem)}
+ #order .order-scene{top:29%;bottom:20%;background-size:100% 100%,100% 225%;background-position:center,center 62%}
+ #order .order-slots{left:7%;top:43%;width:86%;height:13%;gap:1%}
+ #order .order-slot{width:19%;height:94%;border-width:2px;border-radius:15%;font-size:clamp(1.5rem,7vw,2.4rem)}
+ #order .order-feedback{left:8%;top:57%;width:84%;font-size:clamp(.55rem,2.4vw,.75rem)}
+ #order .order-choices{left:15%;bottom:8%;width:70%;height:15%;padding:1.5%;gap:1%;border-width:2px;border-radius:14px}
+ #order .order-choice{border-width:2px;border-radius:10px}
+ #order .order-choice .glyph{font-size:clamp(1.25rem,6vw,1.9rem)}
+ #order .order-choice .name{font-size:clamp(.38rem,1.8vw,.55rem)}
+ #order .order-hint,#order .order-check,#order .order-next{bottom:2%;width:18%;height:15%;border-width:2px;font-size:clamp(.45rem,2vw,.62rem)}
+ #order .order-button-icon{font-size:clamp(1.1rem,5vw,1.8rem)}
+ #order .order-watermark{right:21%;bottom:2%;width:5%}
+}
+@media(max-width:360px){
+ #order .order-final-board{min-height:540px}
+ #order .order-choices{left:14%;width:72%}
+ #order .order-choice .name{font-size:.36rem}
+}
+
+
+/* TAHAP 14 — mockup utuh sebagai tampilan; kontrol transparan di atasnya, enam kartu pilihan dibuat terpisah */
+#order.screen{padding:clamp(2px,1vw,12px);align-items:center;justify-content:center;overflow:auto}
+#order .order-mockup-board{position:relative;isolation:isolate;display:block;width:min(100%,1440px);aspect-ratio:1648/928;height:auto;min-height:0;margin:auto;padding:0;overflow:hidden;border:0;border-radius:0;background:transparent;box-shadow:none}
+#order .order-mockup-full{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:fill;user-select:none;pointer-events:none}
+#order .order-back,#order .order-hint,#order .order-check,#order .order-next{position:absolute;z-index:8;display:block;margin:0;padding:0;min-width:0;min-height:0;border:0!important;outline:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;color:transparent!important;font-size:0!important;opacity:1;cursor:pointer}
+#order .order-back{left:1.5%;top:2%;width:10%;height:16%}
+#order .order-back span{position:absolute;left:31%;top:25%;font-size:clamp(1.4rem,3vw,2.8rem);font-weight:1000;line-height:1;color:#fff;text-shadow:0 2px 4px #075c58}
+#order .order-hint{left:1.5%;bottom:2%;width:13%;height:23%}
+#order .order-check,#order .order-next{right:1.5%;bottom:2%;width:13%;height:23%}
+#order .order-star-total{position:absolute;z-index:7;right:5.5%;top:4.1%;width:5.5%;height:7.3%;display:grid;place-items:center;margin:0;padding:0;border:0;background:transparent;box-shadow:none;color:#fff;font-size:clamp(.9rem,2vw,1.7rem);font-weight:1000;text-shadow:0 2px 3px #063e3a;pointer-events:none}
+#order .order-round-chip,#order .order-progress,#order .order-instruction,#order .order-feedback{display:none!important}
+#order .order-slots{position:absolute;z-index:5;left:20.5%;top:40.3%;width:59%;height:17.2%;display:flex;flex-direction:row-reverse;flex-wrap:nowrap;justify-content:center;align-items:center;gap:1.15%;margin:0;padding:0;border:0;outline:0;background:transparent;box-shadow:none}
+#order .order-slot{flex:0 0 17.2%;width:17.2%;max-width:17.2%;height:100%;min-width:0;display:grid;place-items:center;margin:0;padding:0;border:0!important;outline:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;color:#075c58;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:clamp(2rem,5vw,4.2rem);font-weight:900;line-height:1}
+#order .order-slot.filled{background:transparent!important;box-shadow:none!important}
+#order .order-slot.verified{color:#087c52;text-shadow:0 0 8px #fff5b0}
+#order .order-choices{position:absolute;z-index:6;left:17.2%;top:76.2%;width:65.6%;height:16.5%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.25%;margin:0;padding:0;border:0;outline:0;background:transparent;box-shadow:none}
+#order .order-choice{min-width:0;min-height:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;margin:0;padding:2px;border:2px solid #e5b956;border-radius:19%;outline:0;background:linear-gradient(145deg,#fff9e8,#ffe7b7);box-shadow:0 3px 0 #a8752b,inset 0 0 0 2px #fff5dc;color:#075c58;cursor:pointer}
+#order .order-choice .glyph{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:clamp(1.8rem,4.7vw,3.8rem);font-weight:900;line-height:1.05}
+#order .order-choice:disabled{opacity:.35;filter:grayscale(.25);box-shadow:none}
+#order .order-choice:focus-visible{outline:3px solid #0b7964;outline-offset:2px}
+#order .order-finish{position:absolute;z-index:12;inset:0;display:none;place-items:center;padding:5%;background:#073f3bd9}
+#order .order-finish-card{width:min(90%,470px);padding:clamp(18px,4vw,30px);border:4px solid #e8bd54;border-radius:24px;background:linear-gradient(#fff9e9,#ffedc9);text-align:center;box-shadow:0 12px 30px #002f2c70;color:#174b46}
+#order .order-finish-star{font-size:clamp(1.5rem,5vw,2.3rem);color:#e9a91e;text-shadow:0 2px #8b5b18}
+#order .order-finish-card h2{margin:8px 0;color:#08745d;font-size:clamp(1.2rem,4vw,1.8rem)}
+#order .order-finish-card p{font-weight:800}
+#order .order-finish-score{font-size:1.5rem;font-weight:1000;color:#a96c0a;margin:10px}
+#order .order-finish-card button{margin:5px;border:2px solid #fff0b0;border-radius:22px;padding:9px 18px;background:linear-gradient(#ffdc63,#f5a51d);font-weight:1000;color:#49351b;box-shadow:0 3px 0 #9d650b}
+@media(max-width:600px){
+ #order.screen{padding:2px;align-items:center}
+ #order .order-mockup-board{width:100%;height:auto;aspect-ratio:1648/928}
+ #order .order-back{left:1%;top:1.5%;width:11%;height:16%}
+ #order .order-back span{left:29%;top:26%;font-size:clamp(1.1rem,5vw,1.7rem)}
+ #order .order-star-total{right:5%;top:4.1%;width:6%;height:7%;font-size:clamp(.75rem,3vw,1rem)}
+ #order .order-slots{left:20.5%;top:40.3%;width:59%;height:17.2%;gap:1.15%}
+ #order .order-slot{font-size:clamp(1.5rem,7vw,2.5rem)}
+ #order .order-choices{left:17.2%;top:76.2%;width:65.6%;height:16.5%;gap:1.1%}
+ #order .order-choice{border-width:1px;border-radius:17%;box-shadow:0 2px 0 #a8752b,inset 0 0 0 1px #fff5dc}
+ #order .order-choice .glyph{font-size:clamp(1.25rem,6vw,2rem)}
+}
+
+
+/* TAHAP 15 — perapian kontrol Misi 4 sesuai mockup */
+#order .order-back span{display:none!important}
+#order .order-star-total{right:5.35%;top:4.15%;width:5.4%;height:7.1%;display:grid;place-items:center;border:0!important;border-radius:50%;background:#075c58!important;box-shadow:none!important;color:#fff!important;font-size:clamp(.9rem,2vw,1.7rem);font-weight:1000;text-shadow:0 2px 3px #063e3a;opacity:1!important}
+#order .order-choices{left:19%;top:76.2%;width:62%;height:16.5%;grid-template-columns:repeat(5,minmax(0,1fr));gap:2%}
+#order .order-choice{opacity:1!important;filter:none!important}
+#order .order-hint,#order .order-check,#order .order-next{z-index:20!important;opacity:1!important;filter:none!important;visibility:visible!important;mix-blend-mode:normal!important;pointer-events:auto!important}
+#order .order-hint{background:transparent!important;border:0!important;box-shadow:none!important;color:transparent!important}
+#order .order-check{background:transparent!important;border:0!important;box-shadow:none!important;color:transparent!important;opacity:1!important;filter:none!important}
+#order .order-check:disabled{opacity:1!important;filter:none!important}
+#order .order-check.order-continue{display:flex!important;align-items:center;justify-content:center;padding:0!important;border:3px solid #f7d77c!important;border-radius:50%!important;background:linear-gradient(145deg,#42d65c,#079c45)!important;box-shadow:0 4px 0 #08733b,inset 0 0 0 2px #baf5a7!important;color:#fff!important;font-size:clamp(.85rem,2.15vw,1.65rem)!important;font-weight:1000!important;line-height:1!important;text-shadow:0 2px 3px #07552e!important;letter-spacing:.01em}
+#order .order-check.order-continue:disabled{opacity:1!important;filter:none!important}
+@media(max-width:600px){
+ #order .order-star-total{right:5.1%;top:4.2%;width:5.7%;height:7%;font-size:clamp(.7rem,3vw,.95rem)}
+ #order .order-choices{left:19%;top:76.2%;width:62%;height:16.5%;gap:1.7%}
+ #order .order-choice{border-width:1px;border-radius:17%;box-shadow:0 2px 0 #a8752b,inset 0 0 0 1px #fff5dc}
+ #order .order-choice .glyph{font-size:clamp(1.25rem,6vw,2rem)}
+ #order .order-check.order-continue{font-size:clamp(.7rem,3.2vw,1.05rem)!important;border-width:2px!important}
+}
+
+
+/* TAHAP 16 — perbaikan perilaku kartu dan visibilitas kontrol Misi 4 */
+#order .order-choices{direction:rtl}
+#order .order-hint,#order .order-check{
+  z-index:22!important;opacity:1!important;filter:none!important;visibility:visible!important;
+  mix-blend-mode:normal!important;pointer-events:auto!important;display:flex!important;
+  align-items:center;justify-content:center;padding:0!important;
+  border:3px solid #f7d77c!important;border-radius:50%!important;
+  background:linear-gradient(145deg,#119b78 0%,#075c58 100%)!important;
+  box-shadow:0 4px 0 #064d43,inset 0 0 0 2px #b8e6c7!important;
+  color:#fff!important;font-size:clamp(1rem,2.8vw,2.4rem)!important;
+  font-weight:1000!important;line-height:1!important;text-shadow:0 1px 2px #064e46!important;
+}
+#order .order-hint:disabled,#order .order-check:disabled{opacity:1!important;filter:none!important}
+#order .order-button-icon{display:grid;place-items:center;width:100%;height:100%;font-size:inherit;line-height:1}
+#order .order-check.order-continue{
+  display:flex!important;align-items:center;justify-content:center;padding:0!important;
+  border:3px solid #f7d77c!important;border-radius:50%!important;
+  background:linear-gradient(145deg,#0d8d6d 0%,#07564f 100%)!important;
+  box-shadow:0 4px 0 #06463f,inset 0 0 0 2px #a9dfc3!important;
+  color:#fff!important;font-size:clamp(.82rem,2.05vw,1.55rem)!important;
+  font-weight:1000!important;line-height:1!important;text-shadow:0 1px 2px #064e46!important;
+}
+#order .order-check.order-continue:disabled{opacity:1!important;filter:none!important}
+@media(max-width:600px){
+  #order .order-hint,#order .order-check{font-size:clamp(1rem,5vw,1.8rem)!important;border-width:2px!important}
+  #order .order-check.order-continue{font-size:clamp(.7rem,3vw,1rem)!important}
+}
+
+
+/* Misi 4 – status kartu terpilih harus terlihat jelas, tanpa mengubah posisi kartu. */
+.order-choices .order-choice:disabled,
+.order-choices .order-choice:disabled:hover,
+.order-choices .order-choice:disabled:active{
+  opacity:1!important;
+  cursor:not-allowed!important;
+  color:#8c938d!important;
+  background:linear-gradient(180deg,#d8d9d2 0%,#bfc4bd 100%)!important;
+  border:2px solid #aeb5ac!important;
+  box-shadow:inset 0 2px 5px #65706735,0 1px 0 #f1f1e9!important;
+  filter:grayscale(1)!important;
+  transform:none!important;
+}
+.order-choices .order-choice:disabled .glyph{
+  color:#858d86!important;
+  opacity:.58!important;
+  text-shadow:none!important;
+}
+.order-choices .order-choice:disabled .name{
+  color:#7d857e!important;
+  opacity:.58!important;
+}
+
+
+/* Misi 5 – Istana Juara: empat ruang, dua puluh soal, empat bintang */
+.map-stars-m5 .map-star{width:25%}.map-stars-m5 .map-star:nth-child(2){left:25%}.map-stars-m5 .map-star:nth-child(3){left:50%}.map-stars-m5 .map-star:nth-child(4){left:75%}
+.m5-shell{position:relative;width:min(100%,1100px);min-height:min(88vh,850px);margin:0 auto;padding:clamp(14px,3vw,30px);overflow:hidden;border:5px solid #e8bd54;border-radius:30px;background:radial-gradient(circle at 50% 0,#fff9df 0 12%,transparent 42%),linear-gradient(145deg,#e4f5e9,#fff2d0 52%,#d2eee3);box-shadow:0 16px 38px #064e4640;color:#174b46;display:flex;flex-direction:column;gap:clamp(10px,2vh,18px)}
+.m5-shell:before{content:"✦  ✧  ✦  ✧  ✦";position:absolute;top:90px;left:0;right:0;text-align:center;color:#d5a73d;opacity:.22;font-size:clamp(2rem,8vw,5rem);pointer-events:none}.m5-top{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px}.m5-back{width:48px;height:48px;border-radius:50%;border:3px solid #f6d47a;background:linear-gradient(#1ba879,#08745f);color:white;font-size:1.8rem;font-weight:900;box-shadow:0 4px 0 #075447}.m5-kicker{font-size:.72rem;letter-spacing:.13em;font-weight:1000;color:#a16e17}.m5-top h1{margin:2px 0 0;color:#075c58;font-size:clamp(1.35rem,4vw,2.3rem)}.m5-total{white-space:nowrap;padding:9px 14px;border:2px solid #e5bd61;border-radius:22px;background:#fff9e8;font-weight:1000}.m5-progress-wrap{position:relative;z-index:1}.m5-progress{height:11px;border-radius:20px;background:#c5dfd1;overflow:hidden;border:1px solid #fff}.m5-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#0a9274,#f2b932);transition:width .3s}.m5-progress-label{text-align:center;margin-top:5px;font-size:.78rem;font-weight:900;color:#47746a}.m5-room-heading{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:14px;text-align:left;padding:10px;border-radius:22px;background:linear-gradient(110deg,#087c68,#07574f);border:3px solid #eac15b;box-shadow:0 5px 0 #986b28;color:#fff8df}.m5-room-icon{display:grid;place-items:center;width:54px;height:54px;flex:none;border-radius:16px;background:#fff1c9;color:#a16d17;font-size:2rem}.m5-room-kicker{font-size:.67rem;letter-spacing:.12em;font-weight:900;color:#f5d77f}.m5-room-heading h2{margin:2px 0;font-size:clamp(1.2rem,3.5vw,1.8rem)}.m5-room-heading p{margin:0;font-size:clamp(.78rem,2vw,1rem);color:#fff9e8}.m5-stage{position:relative;z-index:1;min-height:clamp(140px,25vh,220px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;border:3px solid #e8bd54;border-radius:24px;background:linear-gradient(145deg,#fffdf4,#ffedc9);box-shadow:inset 0 0 0 3px #fff}.m5-prompt{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:clamp(4rem,13vw,7rem);line-height:1.25;color:#08745d;font-weight:900;text-shadow:0 2px #fff;direction:rtl}.m5-subprompt{font-size:clamp(.95rem,2.5vw,1.2rem);font-weight:900;text-align:center;color:#76521d}.m5-order-slots{display:flex;justify-content:center;gap:10px;direction:rtl}.m5-order-slot{width:clamp(48px,10vw,76px);height:clamp(54px,10vw,78px);display:grid;place-items:center;border:3px dashed #d8aa5d;border-radius:14px;background:#fff8e8;color:#08745d;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:clamp(2rem,6vw,3rem);font-weight:900}.m5-order-slot.filled{border-style:solid;background:#d9f5df;border-color:#2baf69}.m5-audio{border:2px solid #f4d47c;border-radius:24px;padding:10px 24px;background:linear-gradient(#17a77e,#08745d);color:#fff;font-weight:1000;box-shadow:0 4px 0 #075447}.m5-choices{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(100%,850px);margin:0 auto}.m5-choice{min-height:clamp(58px,10vh,86px);padding:8px 5px;border:3px solid #d8aa5d;border-radius:17px;background:linear-gradient(#fffdf7,#ffedcf);box-shadow:0 4px 0 #b8873b;color:#075c58;font-size:clamp(1rem,3vw,1.35rem);font-weight:1000}.m5-choice.arabic{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:clamp(2rem,6vw,3rem)}.m5-choice.correct{background:#d9f5df;border-color:#2baf69;box-shadow:0 0 0 3px #b7e8c4}.m5-choice.wrong{background:#ffe0d8;border-color:#d85d43}.m5-choice:disabled{cursor:default}.m5-feedback{position:relative;z-index:1;min-height:1.5em;text-align:center;font-weight:1000;color:#08745d}.m5-feedback.wrong{color:#b94c35}.m5-actions{position:relative;z-index:1;display:flex;justify-content:center}.m5-actions button,.m5-complete-card button,.m5-crown-actions button{padding:12px 28px;border:3px solid #f7dc83;border-radius:28px;background:linear-gradient(#ffdc63,#f5a51d);box-shadow:0 4px 0 #9d650b;color:#533b18;font-weight:1000;font-size:1rem}.m5-actions button:disabled{opacity:.45;filter:grayscale(.5);cursor:not-allowed}.m5-watermark{position:absolute;right:14px;bottom:10px;color:#08745d;opacity:.25;font-weight:1000;letter-spacing:.08em}.m5-room-complete{position:absolute;z-index:10;inset:0;display:grid;place-items:center;padding:18px;background:#064b43d9}.m5-complete-card{width:min(92%,470px);padding:clamp(20px,4vw,34px);border:5px solid #e8bd54;border-radius:28px;background:linear-gradient(#fff9e9,#ffedc9);text-align:center;box-shadow:0 16px 40px #002f2c70}.m5-stars-earned{font-size:4rem;color:#efb52b;text-shadow:0 3px #98651a;animation:m5Pop .55s ease}.m5-complete-card h2{margin:7px;color:#08745d;font-size:1.7rem}.m5-complete-card p{font-weight:800}.m5-earned-label{margin:14px auto;padding:9px;border-radius:20px;background:#f6dfa1;color:#80540d;font-weight:1000;letter-spacing:.08em}.m5-complete-card button{margin-top:8px}@keyframes m5Pop{0%{transform:scale(.3) rotate(-20deg);opacity:0}75%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+.m5-crown-shell{align-items:center;justify-content:center;text-align:center;min-height:min(88vh,850px);background:radial-gradient(circle at 50% 35%,#fff9d9 0 20%,transparent 55%),linear-gradient(145deg,#d5eee4,#fff0c9 55%,#d4eee4)}.m5-crown-ornament{color:#c08a23;font-size:1.5rem;letter-spacing:.4em}.m5-crown{font-size:clamp(4rem,12vw,7rem);color:#dca62b;text-shadow:0 4px #8b5b18;line-height:1}.m5-crown-shell h1{margin:0;color:#075c58;font-size:clamp(1.7rem,5vw,3rem)}.m5-crown-sub{margin:0;font-weight:800}.m5-award{width:min(100%,450px);padding:15px;border:4px solid #e8bd54;border-radius:25px;background:linear-gradient(#fff9e9,#ffe9b9);box-shadow:0 6px 0 #9d6c2c;font-size:2.4rem}.m5-award h2{margin:3px 0;color:#08745d;font-size:clamp(1.15rem,3vw,1.6rem)}.m5-award-stars{color:#e6a91e;font-size:1.7rem}.m5-recap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:min(100%,650px)}.m5-recap div{padding:9px 4px;border:2px solid #e5bd61;border-radius:13px;background:#fff9e8;font-size:.76rem;font-weight:900}.m5-recap strong{display:block;color:#a16e17;font-size:1.1rem}.m5-crown-total{margin:0;font-weight:900}.m5-crown-total strong{color:#a16e17;font-size:1.3rem}.m5-crown-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.m5-crown-actions .secondary{background:linear-gradient(#fffdf6,#ffedcf)}
+@media(max-width:560px){.m5-shell{min-height:calc(100vh - 76px);border-width:3px;border-radius:20px;padding:12px;gap:10px}.m5-top{gap:8px}.m5-back{width:40px;height:40px}.m5-room-heading{justify-content:flex-start}.m5-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.m5-choice{min-height:60px}.m5-stage{min-height:150px}.m5-recap{grid-template-columns:repeat(3,minmax(0,1fr))}.m5-crown-shell{justify-content:flex-start;padding-top:22px}}
+
+
+/* Misi 5 – integrasi tujuh mockup Istana Juara. Artwork menjadi latar; semua kontrol dan isi soal tetap HTML interaktif. */
+.m5-board{position:relative;isolation:isolate;width:min(100%,1440px);aspect-ratio:1672/941;height:auto;margin:0 auto;overflow:hidden;border:3px solid #dcae45;border-radius:clamp(10px,1.4vw,22px);background:#f8edcf;box-shadow:0 12px 30px #064e4630}
+.m5-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;pointer-events:none;user-select:none}
+.m5-hit{position:absolute;z-index:8;border:0;background:transparent;border-radius:14px;cursor:pointer;touch-action:manipulation}
+.m5-hit:focus-visible{outline:4px solid #fff1a8;outline-offset:2px;background:#ffffff22}
+.m5-home-start{left:34%;top:78%;width:32%;height:16%}
+.m5-map-back{left:1.5%;top:1%;width:8%;height:15%}
+.m5-home-back{left:1.5%;top:1%;width:8%;height:15%;z-index:9}
+.m5-door{width:20%;height:43%;border-radius:18px}
+.m5-door-1{left:17%;top:17%}.m5-door-2{left:63%;top:17%}.m5-door-3{left:17%;top:56%}.m5-door-4{left:63%;top:56%}
+.m5-map-progress{position:absolute;z-index:7;inset:0;pointer-events:none}
+.m5-map-progress span{position:absolute;display:grid;place-items:center;width:20%;height:6%;font-size:clamp(9px,1.25vw,16px);font-weight:1000;color:#784b13;text-shadow:0 1px #fff;text-align:center}
+.m5-room-board{--m5-ivory:#fff4dc}
+.m5-room-back{left:1.2%;top:1.2%;width:9%;height:15%;border-radius:50%}
+.m5-question-panel{position:absolute;z-index:3;left:19%;top:26%;width:62%;height:32%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2%;padding:1%;border:2px solid #e8bd54;border-radius:18px;background:linear-gradient(180deg,#fff7e6,#ffefd2);box-shadow:inset 0 0 0 2px #fff9e8;}
+.m5-prompt{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:clamp(2.8rem,8vw,6.2rem);line-height:1.05;color:#08745d;font-weight:900;text-shadow:0 2px #fff;direction:rtl;text-align:center}
+.m5-subprompt{font-size:clamp(.78rem,2vw,1.25rem);font-weight:1000;text-align:center;color:#593b17}
+.m5-instruction{position:absolute;z-index:4;left:18%;right:18%;top:59%;height:8%;display:grid;place-items:center;padding:0 1%;border-radius:12px;background:#fff4dc;color:#49351b;font-size:clamp(.72rem,1.9vw,1.15rem);font-weight:1000;text-align:center}
+.m5-choices{position:absolute;z-index:5;left:15%;right:15%;top:68%;height:21%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:1fr;gap:2%;align-items:stretch}
+.m5-choice{min-width:0;min-height:0;padding:2px;border:3px solid #d8aa5d;border-radius:14px;background:linear-gradient(#fffdf7,#ffedcf);box-shadow:0 3px 0 #b8873b;color:#075c58;font-size:clamp(.9rem,2.6vw,1.55rem);font-weight:1000;display:grid;place-items:center;touch-action:manipulation}
+.m5-choice.arabic{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:clamp(1.6rem,5vw,3.2rem)}
+.m5-choice.correct{background:#d9f5df;border-color:#2baf69;box-shadow:0 0 0 3px #b7e8c4}.m5-choice.wrong{background:#ffe0d8;border-color:#d85d43}.m5-choice:disabled{cursor:default;opacity:1}
+.m5-feedback{position:absolute;z-index:7;left:20%;right:20%;bottom:1.2%;min-height:5%;display:grid;place-items:center;text-align:center;font-weight:1000;font-size:clamp(.65rem,1.7vw,1rem);color:#075c58;text-shadow:0 1px #fff;pointer-events:none}
+.m5-feedback.wrong{color:#b94c35}
+.m5-audio{width:clamp(54px,8vw,110px);height:clamp(54px,8vw,110px);display:grid;place-items:center;border:4px solid #f4d47c;border-radius:50%;background:linear-gradient(#27aee8,#0875bd);color:#fff;font-size:clamp(1.5rem,4vw,3rem);box-shadow:0 4px 0 #075b85}
+.m5-order-slots{display:flex;justify-content:center;gap:1.5%;direction:rtl;width:100%;height:55%;align-items:center}
+.m5-order-slot{width:19%;height:90%;display:grid;place-items:center;border:2px solid #e4b85e;border-radius:12px;background:#fff8e8;color:#08745d;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:clamp(1.8rem,5vw,3.4rem);font-weight:900}
+.m5-order-slot.filled{background:#d9f5df;border-color:#2baf69}
+.m5-room-next{right:3%;bottom:2%;width:15%;height:10%;z-index:9}
+.m5-room-complete{position:absolute;z-index:20;inset:0;display:grid;place-items:center;padding:8%;background:#064b43d9}
+.m5-complete-card{width:min(88%,480px);padding:clamp(18px,3vw,30px);border:5px solid #e8bd54;border-radius:26px;background:linear-gradient(#fff9e9,#ffedc9);text-align:center;box-shadow:0 16px 40px #002f2c70;color:#174b46}
+.m5-stars-earned{font-size:clamp(2.5rem,7vw,4rem);color:#efb52b;text-shadow:0 3px #98651a}.m5-complete-card h2{margin:6px;color:#08745d;font-size:clamp(1.2rem,3vw,1.8rem)}.m5-complete-card p{font-weight:800}.m5-earned-label{margin:12px auto;padding:8px;border-radius:20px;background:#f6dfa1;color:#80540d;font-weight:1000;letter-spacing:.05em}.m5-complete-card button{padding:10px 22px;border:3px solid #f7dc83;border-radius:25px;background:linear-gradient(#ffdc63,#f5a51d);box-shadow:0 4px 0 #9d650b;color:#533b18;font-weight:1000}
+.m5-crown-total-overlay{position:absolute;z-index:5;right:5%;top:45%;width:19%;height:20%;display:grid;place-items:center;color:#6f4310;font-size:clamp(1.2rem,4vw,3rem);font-weight:1000;text-shadow:0 1px #fff5d8}
+.m5-crown-recap-overlay{position:absolute;z-index:5;left:5%;top:45%;width:22%;height:29%;display:flex;flex-direction:column;justify-content:center;gap:3%;color:#754b13;font-size:clamp(.65rem,1.4vw,1.05rem);font-weight:900;text-align:left;padding:2%}
+.m5-crown-recap-overlay div{display:flex;justify-content:space-between;gap:4%}.m5-crown-recap-overlay strong{white-space:nowrap}
+.m5-crown-map{left:31%;bottom:1.5%;width:27%;height:11%}.m5-crown-replay{right:5%;bottom:1.5%;width:27%;height:11%}
+@media(max-width:560px){.m5-board{border-width:2px;border-radius:8px}.m5-question-panel{border-radius:10px;border-width:1px}.m5-instruction{font-size:clamp(.55rem,2vw,.75rem)}.m5-choices{left:10%;right:10%;gap:1.2%}.m5-choice{border-width:2px;border-radius:8px;font-size:clamp(.65rem,2.6vw,.9rem)}.m5-choice.arabic{font-size:clamp(1.2rem,5vw,1.8rem)}.m5-room-back{width:10%;height:16%}.m5-feedback{left:12%;right:12%;font-size:clamp(.5rem,1.8vw,.7rem)}.m5-crown-recap-overlay{font-size:clamp(.48rem,1.5vw,.68rem)}}
+
+
+/* ===== REVISI M5: UI mengikuti mockup statis ===== */
+.m5-board{width:min(100%,1440px);aspect-ratio:16/9;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden}
+.m5-art{z-index:0}
+.m5-home-kicker,.m5-home-title,.m5-home-description,.m5-home-start,.m5-map-title,.m5-room-label{position:absolute;z-index:6}
+.m5-home-kicker{left:38%;top:13%;width:24%;height:8%;display:grid;place-items:center;color:#59310d;font-size:clamp(1rem,3vw,2.2rem);font-weight:1000}
+.m5-home-title{left:22%;top:34%;width:56%;height:18%;display:grid;place-items:center;text-align:center;color:#fff8df;font-size:clamp(2rem,6vw,4.7rem);font-weight:1000;-webkit-text-stroke:1.5px #7a4812;text-shadow:0 3px 0 #75410c,0 5px 10px #43270a88}
+.m5-home-description{left:25%;top:53%;width:50%;height:17%;display:grid;place-items:center;text-align:center;padding:1%;color:#563712;font-size:clamp(.85rem,2.1vw,1.55rem);font-weight:900;line-height:1.3}
+.m5-home-start{left:35%;top:77%;width:30%;height:13%;display:grid;place-items:center;border:3px solid #f9dc83;border-radius:40px;background:linear-gradient(#31c77d,#078b5d);box-shadow:0 4px 0 #075943,0 0 0 3px #fff0bd;color:#fff;font-size:clamp(.9rem,2.4vw,1.5rem);font-weight:1000}
+.m5-map-title{left:34%;top:4%;width:32%;height:10%;display:grid;place-items:center;text-align:center;color:#fff8df;font-size:clamp(1.1rem,3vw,2.2rem);font-weight:1000;text-shadow:0 2px 0 #07564f}
+.m5-map-back{left:1.5%;top:2%;width:9%;height:15%}
+.m5-map-progress{position:absolute;inset:0;z-index:6;pointer-events:none}
+.m5-room-label{width:24%;height:10%;display:flex;align-items:center;justify-content:center;gap:5%;color:#593712;text-align:center;pointer-events:none}
+.m5-room-label-0{left:14%;top:17%}.m5-room-label-1{left:62%;top:17%}.m5-room-label-2{left:14%;top:57%}.m5-room-label-3{left:62%;top:57%}
+.m5-room-symbol{width:28%;height:100%;display:grid;place-items:center;color:#087c68;font-size:clamp(1.2rem,3.8vw,2.7rem);font-weight:1000}
+.m5-room-name{flex:1;font-size:clamp(.8rem,2vw,1.35rem);font-weight:1000}
+.m5-door{z-index:5;width:22%;height:38%;border-radius:16px}.m5-door-1{left:15%;top:24%}.m5-door-2{left:63%;top:24%}.m5-door-3{left:15%;top:64%}.m5-door-4{left:63%;top:64%}
+.m5-room-board{position:relative}.m5-room-back{left:1.5%;top:1.5%;width:11%;height:17%;z-index:9}
+.m5-question-panel{left:25%;top:22%;width:50%;height:36%;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;gap:3%;z-index:4}
+.m5-prompt{display:grid;place-items:center;width:100%;height:65%;font-size:clamp(3.6rem,10vw,7rem);color:#08745d;text-shadow:0 1px #fff}
+.m5-subprompt{width:100%;height:25%;font-size:clamp(.85rem,2vw,1.3rem);font-weight:1000;color:#563712}
+.m5-instruction{left:19%;right:19%;top:57%;height:9%;display:grid;place-items:center;background:transparent;border-radius:0;padding:0;color:#49351b;font-size:clamp(.8rem,2vw,1.3rem);font-weight:1000}
+.m5-choices{left:8%;right:8%;top:62%;height:24%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:1fr;gap:2%;z-index:5}
+.m5-choice{min-width:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#075c58;font-size:clamp(1rem,2.7vw,1.8rem);text-shadow:0 1px #fff}
+.m5-choice.arabic{font-size:clamp(2.1rem,6vw,4rem)}
+.m5-choice.correct{background:transparent;border:0;box-shadow:none;color:#12864b;text-shadow:0 0 8px #fff,0 0 12px #8df0a8}.m5-choice.wrong{background:transparent;border:0;box-shadow:none;color:#bd382b;text-shadow:0 0 8px #fff}
+.m5-feedback{left:18%;right:18%;bottom:11%;min-height:5%;font-size:clamp(.68rem,1.6vw,1rem);background:transparent}
+.m5-room-next{position:absolute;z-index:12;right:5%;bottom:2%;width:20%;height:10%;display:grid;place-items:center;border:3px solid #f9dc83;border-radius:32px;background:linear-gradient(#ffdb62,#efa21b);box-shadow:0 4px 0 #9d650b;color:#563712;font-size:clamp(.8rem,2vw,1.2rem);font-weight:1000}.m5-room-next:disabled{display:none}
+.m5-room-board[data-room="0"] .m5-question-panel{left:31%;top:25%;width:38%;height:30%}.m5-room-board[data-room="0"] .m5-prompt{height:100%;font-size:clamp(4.2rem,12vw,8rem)}.m5-room-board[data-room="0"] .m5-subprompt,.m5-room-board[data-room="0"] .m5-instruction{display:none!important}
+.m5-room-board[data-room="0"] .m5-choices{left:8%;right:8%;top:65%;height:19%;grid-template-columns:repeat(4,minmax(0,1fr))}.m5-room-board[data-room="0"] .m5-choice{font-family:inherit;font-size:clamp(.95rem,2.4vw,1.55rem);color:#573817}
+.m5-room-board[data-room="1"] .m5-question-panel{left:31%;top:23%;width:38%;height:33%}.m5-room-board[data-room="1"] .m5-prompt{height:65%;font-size:clamp(4rem,11vw,7.2rem)}.m5-room-board[data-room="1"] .m5-subprompt{height:25%;font-size:clamp(.78rem,1.8vw,1.15rem)}
+.m5-room-board[data-room="1"] .m5-choices,.m5-room-board[data-room="2"] .m5-choices{left:13%;right:13%;top:59%;height:30%;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4% 7%}
+.m5-room-board[data-room="1"] .m5-choice,.m5-room-board[data-room="2"] .m5-choice{font-size:clamp(2.1rem,6vw,4rem)}
+.m5-room-board[data-room="2"] .m5-question-panel{left:31%;top:18%;width:38%;height:39%}.m5-room-board[data-room="2"] .m5-prompt{display:none}
+.m5-room-board[data-room="2"] .m5-subprompt{position:absolute;top:0;left:-45%;width:190%;height:24%;font-size:clamp(.72rem,1.8vw,1.2rem);text-align:center}
+.m5-room-board[data-room="2"] .m5-audio{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:45%;height:55%;border:0;border-radius:0;background:transparent;box-shadow:none;color:transparent;font-size:0;z-index:9}
+.m5-room-board[data-room="3"] .m5-question-panel{left:25%;top:20%;width:50%;height:34%}.m5-room-board[data-room="3"] .m5-prompt,.m5-room-board[data-room="3"] .m5-subprompt{display:none}
+.m5-room-board[data-room="3"] .m5-order-slots{position:absolute;left:0;top:7%;width:100%;height:67%;display:flex;gap:1.5%;direction:rtl}
+.m5-room-board[data-room="3"] .m5-order-slot{width:22%;height:90%;border:0;border-radius:0;background:transparent;color:#08745d;font-size:clamp(2rem,5.5vw,3.8rem);text-shadow:0 1px #fff}
+.m5-room-board[data-room="3"] .m5-instruction{left:14%;right:14%;top:55%;height:8%;background:linear-gradient(#fff5df,#ffe9c3);border:1px solid #edc879;border-radius:12px;color:#573817;font-size:clamp(.72rem,1.8vw,1.15rem);z-index:7}
+.m5-room-board[data-room="3"] .m5-choices{left:8%;right:8%;top:66%;height:19%;grid-template-columns:repeat(4,minmax(0,1fr))}.m5-room-board[data-room="3"] .m5-choice{font-size:clamp(2rem,5.8vw,3.8rem)}
+.m5-room-board[data-room="3"] .m5-feedback{bottom:10%}.m5-room-board[data-room="3"] .m5-room-next{bottom:1%}
+.m5-crown-total-overlay{right:7%;top:51%;width:13%;height:17%;display:grid;place-items:center;text-align:center;font-size:clamp(1.4rem,4vw,3rem);color:#70440e}
+.m5-crown-recap-overlay{left:5.5%;top:49%;width:22%;height:28%;display:flex;flex-direction:column;justify-content:space-evenly;gap:0;padding:1% 2%;font-size:clamp(.72rem,1.45vw,1.05rem)}
+.m5-crown-recap-overlay div{display:flex;justify-content:flex-end;align-items:center;width:100%;min-height:16%;padding-right:2%}.m5-crown-recap-overlay strong{display:block;min-width:35%;text-align:center;font-size:clamp(.85rem,1.7vw,1.2rem);color:#70440e;white-space:nowrap}
+@media(max-width:560px){.m5-home-title{font-size:clamp(1.2rem,6vw,2rem)}.m5-home-description{font-size:clamp(.52rem,2.3vw,.85rem)}.m5-home-start{font-size:clamp(.6rem,2.3vw,.9rem);border-width:2px}.m5-map-title{font-size:clamp(.8rem,3vw,1.2rem)}.m5-room-name{font-size:clamp(.55rem,2.2vw,.85rem)}.m5-room-symbol{font-size:clamp(.85rem,3.2vw,1.4rem)}.m5-door{width:24%;height:36%}.m5-door-1{left:13%;top:25%}.m5-door-2{left:63%;top:25%}.m5-door-3{left:13%;top:65%}.m5-door-4{left:63%;top:65%}.m5-room-board[data-room="1"] .m5-choices,.m5-room-board[data-room="2"] .m5-choices{left:10%;right:10%;top:59%;height:30%;gap:4% 5%}.m5-room-board[data-room="1"] .m5-choice,.m5-room-board[data-room="2"] .m5-choice{font-size:clamp(1.7rem,6vw,2.7rem)}.m5-room-next{width:25%;height:9%;font-size:clamp(.58rem,2vw,.8rem)}.m5-crown-total-overlay{right:6%;top:51%;width:14%;height:17%;font-size:clamp(1rem,4vw,1.7rem)}.m5-crown-recap-overlay{font-size:clamp(.48rem,1.8vw,.72rem)}}
+
+/* Map labels stay on the four name plaques; challenge symbols sit on the gates. */
+.m5-room-label{width:23%;height:7%;display:grid;place-items:center;gap:0}
+.m5-room-label-0{left:15%;top:18%}.m5-room-label-1{left:63%;top:18%}
+.m5-room-label-2{left:15%;top:58%}.m5-room-label-3{left:63%;top:58%}
+.m5-room-name{font-size:clamp(.85rem,2vw,1.35rem);font-weight:1000;text-align:center}
+.m5-room-symbol{position:absolute;z-index:7;width:9%;height:13%;display:grid;place-items:center;color:#087c68;font-weight:1000;font-size:clamp(1.6rem,4.2vw,3rem);text-shadow:0 2px #fff,0 0 7px #fff9d8;pointer-events:none}
+.m5-room-symbol-0{left:21.5%;top:34%}.m5-room-symbol-1{left:69.5%;top:34%}
+.m5-room-symbol-2{left:21.5%;top:74%}.m5-room-symbol-3{left:69.5%;top:74%;font-size:clamp(1rem,2.6vw,1.9rem)}
+@media(max-width:560px){.m5-room-label{height:7%}.m5-room-name{font-size:clamp(.55rem,2.2vw,.85rem)}.m5-room-symbol{font-size:clamp(1rem,3.5vw,1.6rem)}.m5-room-symbol-3{font-size:clamp(.65rem,2vw,1rem)}}
+
+
+/* ===== M5 fine alignment pass ===== */
+.m5-home-kicker{top:15%}
+.m5-home-title{font-size:clamp(1.8rem,5.4vw,4.2rem)}
+.m5-home-description{font-size:clamp(.78rem,1.85vw,1.38rem);line-height:1.22}
+.m5-home-start{top:74%;height:11%;border:0;border-radius:0;background:transparent;box-shadow:none;color:#075b3b;font-size:clamp(.78rem,1.9vw,1.25rem);text-shadow:0 1px 0 #fff4c7}
+.m5-map-title{-webkit-text-stroke:1px #07564f;text-shadow:0 2px 0 #07564f,1px 0 #07564f,-1px 0 #07564f,0 -1px #07564f,0 0 5px #fff,0 0 8px #fff}
+.m5-room-label-0{left:17%}.m5-room-symbol-0{left:23.5%;top:32%}
+.m5-room-label-1{left:59%}.m5-room-symbol-1{left:65.5%;top:32%}
+.m5-room-label-2{left:13.5%;top:56.5%}.m5-room-symbol-2{top:72%}
+.m5-room-label-3{top:56.5%}.m5-room-symbol-3{top:72%}
+.m5-room-board[data-room="0"] .m5-choices{left:5%;right:5%;top:68%;height:17%;gap:1%}
+.m5-room-board[data-room="0"] .m5-choice{font-size:clamp(1.05rem,2.8vw,1.8rem)}
+.m5-room-board[data-room="0"] .m5-feedback{bottom:5%;font-size:clamp(.82rem,1.9vw,1.2rem)}
+.m5-room-board[data-room="1"] .m5-choices,.m5-room-board[data-room="2"] .m5-choices{top:63%;height:28%}
+.m5-room-board[data-room="1"] .m5-feedback,.m5-room-board[data-room="2"] .m5-feedback{bottom:5%;font-size:clamp(.82rem,1.9vw,1.2rem)}
+.m5-room-board[data-room="2"] .m5-subprompt{top:13%}
+.m5-room-board[data-room="3"] .m5-order-slots{left:0;width:100%;gap:1%;justify-content:space-between}
+.m5-room-board[data-room="3"] .m5-order-slot{width:24%;flex:0 0 24%;font-size:clamp(2.2rem,6vw,4.2rem)}
+.m5-room-board[data-room="3"] .m5-choices{top:69%;height:17%;left:5%;right:5%;gap:1%}
+.m5-room-board[data-room="3"] .m5-choice{font-size:clamp(2.2rem,6.2vw,4rem)}
+.m5-room-board[data-room="3"] .m5-feedback{bottom:4%;font-size:clamp(.82rem,1.9vw,1.2rem)}
+.m5-crown-total-overlay{right:8.5%;top:47.5%}
+.m5-crown-recap-overlay{top:45%}
+@media(max-width:560px){
+ .m5-home-kicker{top:15%}.m5-home-description{font-size:clamp(.5rem,2vw,.78rem)}
+ .m5-home-start{top:74%;font-size:clamp(.56rem,2vw,.82rem)}
+ .m5-room-label-0{left:18%}.m5-room-symbol-0{left:24.5%;top:32%}
+ .m5-room-label-1{left:58%}.m5-room-symbol-1{left:64.5%;top:32%}
+ .m5-room-label-2{left:13%}.m5-room-label-3{top:56.5%}
+ .m5-room-board[data-room="0"] .m5-choices{top:68%;height:17%;left:4%;right:4%}
+ .m5-room-board[data-room="0"] .m5-choice{font-size:clamp(.7rem,2.6vw,1rem)}
+ .m5-room-board[data-room="1"] .m5-choices,.m5-room-board[data-room="2"] .m5-choices{top:63%;height:28%}
+ .m5-room-board[data-room="2"] .m5-subprompt{top:13%}
+ .m5-room-board[data-room="3"] .m5-order-slot{font-size:clamp(1.5rem,5.5vw,2.5rem)}
+ .m5-room-board[data-room="3"] .m5-choices{top:69%;height:17%;left:4%;right:4%}
+ .m5-room-board[data-room="3"] .m5-choice{font-size:clamp(1.4rem,5.5vw,2.5rem)}
+ .m5-crown-total-overlay{right:8.5%;top:47.5%}.m5-crown-recap-overlay{top:45%}
+}
+
+
+/* ===== REVISI M5 LANJUTAN: penyelarasan berdasarkan umpan balik terbaru ===== */
+.m5-home-description{top:52%;font-size:clamp(.76rem,1.8vw,1.34rem)}
+/* Peta ruangan: penyesuaian kecil lanjutan dari posisi saat ini. */
+.m5-room-label-0{left:18%}
+.m5-room-symbol-0{left:25%;top:30.5%}
+.m5-room-label-1{left:58%}
+.m5-room-symbol-1{left:64.5%;top:30.5%}
+.m5-room-label-2{left:12.5%}
+.m5-room-symbol-2{top:69%}
+.m5-room-symbol-3{top:68.5%}
+/* Ruang 1: empat kartu lebih lebar, opsi lebih turun dan huruf lebih besar. */
+.m5-room-board[data-room="0"] .m5-choices{left:3%;right:3%;top:70%;height:17%;gap:.6%}
+.m5-room-board[data-room="0"] .m5-choice{font-size:clamp(1.15rem,3.05vw,1.95rem)}
+.m5-room-board[data-room="0"] .m5-feedback{bottom:3.8%;font-size:clamp(.88rem,2vw,1.28rem)}
+/* Ruang 2: opsi turun; kolom kiri sedikit mendekati tepi kartu. */
+.m5-room-board[data-room="1"] .m5-choices{top:65%;left:16%;right:14%;height:27%}
+.m5-room-board[data-room="1"] .m5-choices .m5-choice:nth-child(odd){transform:translateX(-1.5%)}
+.m5-room-board[data-room="1"] .m5-feedback{bottom:3.8%}
+/* Ruang 4: slot jawaban turun dan melebar mengikuti kartu masing-masing. */
+.m5-room-board[data-room="3"] .m5-order-slots{transform:translateY(4%);gap:.6%;width:100%}
+.m5-room-board[data-room="3"] .m5-order-slot{width:24.6%;flex-basis:24.6%}
+.m5-room-board[data-room="3"] .m5-feedback{bottom:2.8%}
+.m5-room-board[data-room="3"] .m5-room-next{display:none!important}
+/* Penobatan: angka total sedikit ke kiri-atas; rekap bintang dinaikkan dan diberi jarak. */
+.m5-crown-total-overlay{right:9.7%;top:46.3%}
+.m5-crown-recap-overlay{top:40.2%;gap:7%}
+@media(max-width:560px){
+ .m5-home-description{top:52%;font-size:clamp(.48rem,1.9vw,.76rem)}
+ .m5-room-label-0{left:19%}.m5-room-symbol-0{left:26%;top:30.5%}
+ .m5-room-label-1{left:57%}.m5-room-symbol-1{left:63.5%;top:30.5%}
+ .m5-room-label-2{left:12%}
+ .m5-room-symbol-2{top:69%}.m5-room-symbol-3{top:68.5%}
+ .m5-room-board[data-room="0"] .m5-choices{left:3%;right:3%;top:70%;height:17%;gap:.6%}
+ .m5-room-board[data-room="0"] .m5-choice{font-size:clamp(.72rem,2.9vw,1.12rem)}
+ .m5-room-board[data-room="1"] .m5-choices{top:65%;left:15%;right:13%;height:27%}
+ .m5-room-board[data-room="3"] .m5-order-slots{transform:translateY(4%);gap:.6%}
+ .m5-room-board[data-room="3"] .m5-order-slot{width:24.6%;flex-basis:24.6%;font-size:clamp(1.45rem,5.5vw,2.5rem)}
+ .m5-crown-total-overlay{right:9.7%;top:46.3%}
+ .m5-crown-recap-overlay{top:40.2%;gap:7%}
+}
+
+
+/* ===== REVISI M5: penyetelan posisi tahap berikutnya ===== */
+/* Layar utama: rapatkan jarak judul dengan deskripsi dan naikkan deskripsi. */
+.m5-home-description{top:51.2%}
+@media(max-width:560px){.m5-home-description{top:51.2%}}
+/* Peta: pergeseran bertahap sesuai catatan posisi terbaru. */
+.m5-room-label-0{left:19.2%}
+.m5-room-symbol-0{left:27%;top:30.5%}
+.m5-room-label-1{left:55.8%}
+.m5-room-symbol-1{left:61.8%;top:31%}
+.m5-room-symbol-2{top:67.8%}
+@media(max-width:560px){
+ .m5-room-label-0{left:20.2%}.m5-room-symbol-0{left:28%;top:30.5%}
+ .m5-room-label-1{left:54.8%}.m5-room-symbol-1{left:60.8%;top:31%}
+ .m5-room-symbol-2{top:67.8%}
+}
+/* Ruang 1: turunkan semua opsi; tiap huruf digeser mengikuti urutan kartu. */
+.m5-room-board[data-room="0"] .m5-choices{top:72%}
+.m5-room-board[data-room="0"] .m5-choice{font-size:clamp(1.2rem,3.2vw,2.05rem);transform:translateY(3%)}
+.m5-room-board[data-room="0"] .m5-choice:nth-child(1){transform:translate(-2.2%,3%)}
+.m5-room-board[data-room="0"] .m5-choice:nth-child(2){transform:translate(-.8%,3%)}
+.m5-room-board[data-room="0"] .m5-choice:nth-child(3){transform:translate(.8%,3%)}
+.m5-room-board[data-room="0"] .m5-choice:nth-child(4){transform:translate(1.6%,3%)}
+@media(max-width:560px){
+ .m5-room-board[data-room="0"] .m5-choices{top:72%}
+ .m5-room-board[data-room="0"] .m5-choice{font-size:clamp(.76rem,3vw,1.18rem)}
+}
+/* Ruang 2: geser keempat pilihan sedikit ke kiri dan turunkan feedback. */
+.m5-room-board[data-room="1"] .m5-choices .m5-choice{transform:translateX(-1.2%)}
+.m5-room-board[data-room="1"] .m5-feedback{bottom:2.8%}
+/* Ruang 4: geser slot terisi sesuai kartu, dengan jarak vertikal bertahap. */
+.m5-room-board[data-room="3"] .m5-order-slots{transform:translateY(5%)}
+.m5-room-board[data-room="3"] .m5-order-slot:nth-child(1){transform:translate(-2.2%,2.2%)}
+.m5-room-board[data-room="3"] .m5-order-slot:nth-child(2){transform:translate(-1.1%,1.1%)}
+.m5-room-board[data-room="3"] .m5-order-slot:nth-child(3){transform:translate(1.1%,1.1%)}
+.m5-room-board[data-room="3"] .m5-order-slot:nth-child(4){transform:translate(2.2%,2.2%)}
+@media(max-width:560px){
+ .m5-room-board[data-room="3"] .m5-order-slots{transform:translateY(5%)}
+}
+/* Penobatan: total sedikit ke kiri-atas; rekap dinaikkan dan jarak baris ditambah. */
+.m5-crown-total-overlay{right:10.8%;top:45.6%}
+.m5-crown-recap-overlay{top:39.6%;gap:8%}
+@media(max-width:560px){
+ .m5-crown-total-overlay{right:10.8%;top:45.6%}
+ .m5-crown-recap-overlay{top:39.6%;gap:8%}
+}
+
+
+/* PENYESUAIAN VISUAL M5 – putaran revisi berikutnya */
+.m5-home-description{top:50.4%}
+.m5-room-symbol-1{left:64%}
+.m5-room-board[data-room="0"] .m5-choice:nth-child(1){transform:translate(-5.5%,4%)}
+.m5-room-board[data-room="0"] .m5-choice:nth-child(2){transform:translate(-1.9%,4%)}
+.m5-room-board[data-room="0"] .m5-choice:nth-child(3){transform:translate(.8%,4%)}
+.m5-room-board[data-room="0"] .m5-choice:nth-child(4){transform:translate(3.8%,4%)}
+.m5-room-board[data-room="1"] .m5-choices .m5-choice{transform:translateX(-2.2%)}
+.m5-room-board[data-room="1"] .m5-feedback{bottom:2%}
+.m5-room-board[data-room="3"] .m5-order-slot:nth-child(1){transform:translate(-4.4%,4.4%)}
+.m5-room-board[data-room="3"] .m5-order-slot:nth-child(2){transform:translate(-2.2%,2.2%)}
+.m5-room-board[data-room="3"] .m5-order-slot:nth-child(3){transform:translate(2.2%,2.2%)}
+.m5-room-board[data-room="3"] .m5-order-slot:nth-child(4){transform:translate(4.4%,4.4%)}
+.m5-crown-total-overlay{top:44.5%}
+.m5-crown-recap-overlay{top:37.4%;gap:9%}
+@media(max-width:560px){
+  .m5-home-description{top:50.4%}
+  .m5-room-symbol-1{left:63%}
+  .m5-crown-total-overlay{top:44.5%}
+  .m5-crown-recap-overlay{top:37.4%;gap:9%}
+}
+
+
+/* PENYESUAIAN VISUAL M5 – revisi lanjutan */
+.m5-home-description{top:49.6%}
+.m5-room-board[data-room="3"] .m5-order-slots{transform:translateY(26%);gap:10%}
+.m5-room-board[data-room="3"] .m5-order-slot{width:14%;flex-basis:14%}
+.m5-crown-total-overlay{top:42.8%}
+.m5-crown-recap-overlay{left:6%;top:36.2%;gap:10%}
+@media(max-width:560px){
+  .m5-home-description{top:49.6%}
+  .m5-room-board[data-room="3"] .m5-order-slots{transform:translateY(26%);gap:10%}
+  .m5-room-board[data-room="3"] .m5-order-slot{width:14%;flex-basis:14%}
+  .m5-crown-total-overlay{top:42.8%}
+  .m5-crown-recap-overlay{left:6%;top:36.2%;gap:10%}
+}
+
+
+/* Watermark identitas P’Nata pada seluruh layar, termasuk layar Misi 4 dan Misi 5. */
+/* Watermark di seluruh Ruang Tantangan Misi 5 ditempatkan di pojok kiri bawah. */
+.m5-room-board .m5-watermark{left:2.2%;right:auto;top:auto;bottom:2.2%;}
+
+.artboard img.wm-home{right:2.5%;bottom:2.5%;width:6.5%;}
+.order-watermark{position:absolute;right:1.8%;bottom:2%;width:clamp(28px,4.2%,48px);height:auto;object-fit:contain;opacity:.38;z-index:4;pointer-events:none;user-select:none;}
+.m5-watermark{position:absolute;right:2.2%;top:2.2%;width:clamp(26px,5.2%,42px);height:auto;object-fit:contain;opacity:.38;z-index:4;pointer-events:none;user-select:none;}
+
+/* PERBAIKAN 3 BUG */
+.learn-say{left:26%;top:72%;width:49%;height:12%;border-radius:30px;z-index:7}
+#match .match-target{flex-wrap:nowrap;font-size:clamp(.75rem,3.6vw,1.35rem);padding:2px 10px}
+#match .match-target .prompt-arabic{flex:none;font-size:clamp(1.8rem,8.5vw,2.8rem);line-height:1}
+#order .order-feedback{display:grid!important;left:15%;width:70%;top:61%;min-height:0;padding:.5% 2%;border-radius:99px;background:#fff8e5;border:2px solid #299c67;font-size:clamp(.6rem,1.8vw,1.1rem)}
+#order .order-feedback:empty{display:none!important}
+#order .order-feedback.wrong{border-color:#c4472f}
+#order .order-slot.salah{color:#c4472f;text-shadow:0 0 8px #fff}
+</style></head><body><main class="app">
+<header class="topbar"><div class="brand">P’Nata <span style="color:#b17b0d">|</span> Petualangan Huruf Hijaiyah</div><div class="score">⭐ <span id="stars">0</span></div></header>
+<section id="home" class="screen active"><div class="artboard home-board"><img src="assets/mockup/home.webp" alt="Halaman pembuka P’Nata Petualangan Huruf Hijaiyah"><img class="brand-watermark wm-home" src="assets/brand/PNata_Ikon_HQ_4x.png" alt=""><button class="hit home-start" aria-label="Mulai petualangan" onclick="show('map')"></button><button class="hit home-learn" aria-label="Belajar huruf" onclick="show('learn')"></button><button class="hit home-help" aria-label="Petunjuk" onclick="openHelp()"></button><button class="hit home-settings" aria-label="Pengaturan" onclick="openSettings()"></button></div></section>
+<section id="map" class="screen"><div class="artboard map-board"><img src="assets/mockup/map.webp" alt="Peta lima misi petualangan"><img class="brand-watermark wm-map" src="assets/brand/PNata_Ikon_HQ_4x.png" alt=""><span class="map-total-stars" id="mapTotalStars">0</span>
+<div class="map-stars-m1" aria-label="Bintang Misi 1"><span class="map-star">★</span><span class="map-star">★</span><span class="map-star">★</span></div>
+<div class="map-stars-m2" aria-label="Bintang Misi 2"><span class="map-star">★</span><span class="map-star">★</span><span class="map-star">★</span></div>
+<div class="map-stars-m3" aria-label="Bintang Misi 3"><span class="map-star">★</span><span class="map-star">★</span><span class="map-star">★</span></div>
+<div class="map-stars-m4" aria-label="Bintang Misi 4"><span class="map-star">★</span><span class="map-star">★</span><span class="map-star">★</span></div>
+<div class="map-stars-m5" aria-label="Bintang Misi 5"><span class="map-star">★</span><span class="map-star">★</span><span class="map-star">★</span><span class="map-star">★</span></div><button class="hit map-home" aria-label="Beranda" onclick="show('home')"></button><button class="hit map-mission map-m1" aria-label="Misi 1 Gerbang Hijaiyah" onclick="show('learn')"></button><button class="hit map-mission map-m2" aria-label="Misi 2 Lembah Pasangan" onclick="startMatch()"></button><button class="hit map-mission map-m3" aria-label="Misi 3 Hutan Tebak Suara" onclick="startQuiz()"></button><button class="hit map-mission map-m4" aria-label="Misi 4 Jembatan Urutan" onclick="startOrderMission()"></button><button class="hit map-mission map-m5" aria-label="Misi 5 Istana Juara" onclick="startMission5()"></button></div><p class="screen-note">Pilih lokasi petualangan dan selesaikan setiap tantangan untuk mengumpulkan bintang.</p></section>
+<section id="learn" class="screen"><div class="artboard learn-board"><img src="assets/mockup/learn.webp" alt="Tampilan pengenalan huruf Hijaiyah"><img class="brand-watermark wm-learn" src="assets/brand/PNata_Ikon_HQ_4x.png" alt=""><div class="learn-letter" id="arabic" lang="ar">ا</div><div class="learn-name" id="letterName">Alif</div><button class="hit mission-back learn-back" aria-label="Kembali ke peta" onclick="show('map')"></button><button class="hit learn-audio" aria-label="Dengar nama huruf" onclick="playNameAudio()"></button><button class="hit learn-say" aria-label="Dengarkan pelafalan" onclick="playNameAudio()"></button><button class="hit learn-prev" aria-label="Huruf sebelumnya" onclick="moveLetter(-1)"></button><button class="hit learn-next" aria-label="Huruf berikutnya" onclick="nextLearnLetter()"></button><div class="learn-dots" id="learnDots">● ○ ○ ○ ○</div></div></section>
+<section id="match" class="screen"><div class="artboard match-board"><img src="assets/mockup/match.webp" alt="Tampilan permainan pasangkan huruf"><img class="brand-watermark wm-match" src="assets/brand/PNata_Ikon_HQ_4x.png" alt=""><div class="match-target" id="matchPrompt">Temukan huruf yang sama dengan ب</div><button class="hit mission-back match-back" aria-label="Kembali ke peta" onclick="show('map')"></button><div class="match-clean-layer" aria-hidden="true"></div><div class="match-cards" id="matchChoices"></div><div class="feedback" id="matchFeedback" aria-live="polite"></div><button class="next-match" id="nextMatch" onclick="nextMatch()" style="display:none">Lanjut →</button></div></section>
+<section id="quiz" class="screen">
+<div class="artboard quiz-board">
+<img src="assets/mockup/quiz.webp" alt="Latar permainan Hutan Tebak Suara">
+<img class="brand-watermark wm-quiz" src="assets/brand/PNata_Ikon_HQ_4x.png" alt="">
+<button class="hit mission-back quiz-back" aria-label="Kembali ke peta" onclick="show('map')"></button>
+<div class="quiz-progress" id="quizProgress">1/10</div>
+<div class="quiz-panel" aria-hidden="true"></div>
+<div class="quiz-instruction" id="quizInstruction">Dengarkan nama huruf, lalu pilih huruf yang tepat!</div>
+<button class="quiz-audio" id="quizAudioButton" type="button" aria-label="Putar audio nama huruf" onclick="playQuizAudio()"></button>
+<div class="quiz-choices" id="quizChoices"></div>
+<div class="quiz-feedback" id="quizFeedback" aria-live="polite">Tekan tombol suara untuk mendengarkan.</div>
+<button class="quiz-next" id="quizNext" type="button" onclick="nextQuizQuestion()" style="display:none">Lanjut →</button>
+
+</div>
+</section>
+<section id="order" class="screen">
+<div class="order-board order-mockup-board" role="region" aria-label="Misi 4 Jembatan Urutan">
+  <img class="order-mockup-full" src="assets/mockup/Order.png" alt="Tampilan Jembatan Urutan">
+  <img class="order-watermark" src="assets/brand/PNata_Ikon_HQ_4x.png" alt="">
+  <button class="order-back" type="button" aria-label="Back, kembali ke Peta Petualangan" onclick="show('map')"></button>
+  <div class="order-star-total" aria-label="Total bintang"><b id="orderStarTotal">0</b></div>
+  <div class="order-round-chip" id="orderRound" aria-hidden="true">1 / 6</div>
+  <div class="order-progress"><div class="order-progress-fill" id="orderProgressFill"></div></div>
+  <div class="order-instruction" id="orderInstruction" aria-hidden="true"></div>
+  <div class="order-slots" id="orderSlots" aria-label="Slot susunan huruf dari kanan ke kiri"></div>
+  <div class="order-feedback" id="orderFeedback" aria-live="polite"></div>
+  <div class="order-choices" id="orderChoices" aria-label="Lima kartu pilihan huruf"></div>
+  <button class="order-hint" id="orderHint" type="button" onclick="playOrderHint()" aria-label="Dengar Petunjuk"><span class="order-button-icon" aria-hidden="true">🔊</span></button>
+  <button class="order-check" id="orderCheck" type="button" onclick="checkOrderAnswer()" aria-label="Cek Pengerjaan" disabled><span class="order-button-icon" aria-hidden="true">✓</span></button>
+  <button class="order-next" id="orderNext" type="button" onclick="nextOrderRound()" aria-label="Lanjut ke urutan berikutnya" style="display:none"></button>
+  <div class="order-finish" id="orderFinish" style="display:none" role="status" aria-live="polite"><div class="order-finish-card"><div class="order-finish-star">★ ★ ★</div><h2>MasyaAllah! Hebat sekali!</h2><p>Kamu berhasil menyusun seluruh 29 huruf Hijaiyah sesuai urutannya.</p><div class="order-finish-score">3 Bintang</div><button type="button" onclick="show('map')">Kembali ke Peta Petualangan</button><button type="button" class="order-replay" onclick="startOrderMission()">Main Lagi</button></div></div>
+</div></section>
+<section id="m5home" class="screen">
+ <div class="m5-board m5-home-board" role="region" aria-label="Layar utama Misi 5 Istana Juara">
+  <img class="m5-art" src="assets/mockup/misi-5-istana-juara/01-Layar-Utama-Misi-5.png" alt="Istana Juara, ujian akhir petualangan huruf Hijaiyah">
+  <img class="m5-watermark" src="assets/brand/PNata_Ikon_HQ_4x.png" alt="">
+  <button class="m5-hit m5-home-back" type="button" onclick="show('map')" aria-label="Kembali ke peta petualangan"></button>
+  <div class="m5-home-kicker">MISI 5</div><div class="m5-home-title">Istana Juara</div>
+  <div class="m5-home-description">Ujian Akhir Petualangan Huruf Hijaiyah<br>Tunjukkan kemampuan tuk jadi Juara!</div>
+  <button class="m5-home-start" type="button" onclick="openM5Map()">▶ &nbsp; Mulai Tantangan</button>
+ </div>
+</section>
+<section id="m5map" class="screen">
+ <div class="m5-board m5-map-board" role="region" aria-label="Peta empat ruangan Istana Juara">
+  <img class="m5-art" src="assets/mockup/misi-5-istana-juara/02-Peta-Empat-Ruangan-Istana.png" alt="Peta empat ruangan ujian Istana Juara">
+  <img class="m5-watermark" src="assets/brand/PNata_Ikon_HQ_4x.png" alt="">
+  <div class="m5-map-title">Pilih Ruang Ujian</div>
+  <button class="m5-hit m5-map-back" type="button" onclick="show('m5home')" aria-label="Kembali ke layar utama Misi 5"></button>
+  <button class="m5-hit m5-door m5-door-1" type="button" onclick="enterM5Room(0)" aria-label="Masuk Ruang 1 Gerbang Pengenalan"></button>
+  <button class="m5-hit m5-door m5-door-2" type="button" onclick="enterM5Room(1)" aria-label="Masuk Ruang 2 Pasangan"></button>
+  <button class="m5-hit m5-door m5-door-3" type="button" onclick="enterM5Room(2)" aria-label="Masuk Ruang 3 Pendengaran"></button>
+  <button class="m5-hit m5-door m5-door-4" type="button" onclick="enterM5Room(3)" aria-label="Masuk Ruang 4 Urutan"></button>
+  <div class="m5-map-progress" id="m5MapProgress" aria-live="polite"></div>
+ </div>
+</section>
+<section id="mission5" class="screen">
+ <div class="m5-board m5-room-board" id="m5RoomBoard" role="region" aria-label="Tantangan ruang Istana Juara">
+  <img class="m5-art" id="m5RoomArt" src="assets/mockup/misi-5-istana-juara/03-Ruang-1-Gerbang-Pengenalan.png" alt="Latar ruang ujian Istana Juara">
+  <img class="m5-watermark" src="assets/brand/PNata_Ikon_HQ_4x.png" alt="">
+  <button class="m5-hit m5-room-back" type="button" onclick="show('m5map')" aria-label="Kembali ke peta ruangan"></button>
+  <div class="m5-question-panel" id="m5QuestionPanel">
+   <div class="m5-prompt" id="m5Prompt" lang="ar" dir="rtl">ا</div>
+   <div class="m5-subprompt" id="m5Subprompt">Huruf apakah ini?</div>
+   <div class="m5-order-slots" id="m5OrderSlots" dir="rtl" style="display:none"></div>
+   <button class="m5-audio" id="m5Audio" type="button" onclick="playM5Audio()" style="display:none" aria-label="Dengarkan nama huruf">🔊</button>
+  </div>
+  <div class="m5-instruction" id="m5Instruction">Pilih nama huruf yang benar!</div>
+  <div class="m5-choices" id="m5Choices"></div>
+  <div class="m5-feedback" id="m5Feedback" aria-live="polite">Pilih jawaban yang benar, ya!</div>
+  <button class="m5-hit m5-room-next" id="m5Continue" type="button" onclick="continueM5()" disabled aria-label="Lanjut ke soal berikutnya"></button>
+  <div class="m5-room-complete" id="m5RoomComplete" style="display:none" role="status"><div class="m5-complete-card"><div class="m5-stars-earned">★</div><div class="m5-kicker">RUANG BERHASIL DITAKLUKKAN</div><h2 id="m5CompleteTitle">MasyaAllah!</h2><p id="m5CompleteText">Kamu menyelesaikan lima tantangan.</p><div class="m5-earned-label">BINTANG ISTANA BERTAMBAH</div><button type="button" onclick="advanceM5Room()" id="m5RoomNext">Kembali ke Peta Ruangan</button></div></div>
+ </div>
+</section>
+<section id="m5crown" class="screen">
+ <div class="m5-board m5-crown-board" role="region" aria-label="Layar Penobatan Juara">
+  <img class="m5-art" src="assets/mockup/misi-5-istana-juara/07-Layar-Penobatan-Juara.png" alt="Penobatan Juara Petualangan Huruf Hijaiyah">
+  <img class="m5-watermark" src="assets/brand/PNata_Ikon_HQ_4x.png" alt="">
+  <div class="m5-crown-total-overlay" id="m5FinalTotal">0</div>
+  <div class="m5-crown-recap-overlay" id="m5Recap"></div>
+  <button class="m5-hit m5-crown-map" type="button" onclick="show('map')" aria-label="Kembali ke peta petualangan"></button>
+  <button class="m5-hit m5-crown-replay" type="button" onclick="replayM5()" aria-label="Mainkan Istana Juara lagi"></button>
+ </div>
+</section>
+<section id="win" class="screen"><div class="artboard win-board"><img src="assets/mockup/win.webp" alt="Latar halaman hasil petualangan"><img class="brand-watermark wm-win" src="assets/brand/PNata_Ikon_HQ_4x.png" alt=""><div class="win-result" id="winResult" role="status" aria-live="polite"><div class="win-result-card"><h2>MasyaAllah! Misi 3 selesai!</h2><div class="win-result-score" id="winFinalScore">0 dari 10 benar</div><p id="winFinalMessage">Terus berlatih mengenali nama huruf Hijaiyah, ya!</p><button type="button" aria-label="Beranda" onclick="show(&quot;home&quot;)">Beranda</button><button type="button" aria-label="Main lagi" onclick="show(&quot;map&quot;)">Main Lagi</button></div></div></div></section>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><h2 id="modalTitle">Petunjuk Petualangan</h2><p id="modalText">Kenali huruf Hijaiyah, dengarkan nama huruf, lalu selesaikan misi untuk mengumpulkan bintang.</p><button onclick="closeModal()">Mengerti</button></div></div>
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="modal-card settings-card"><h2 id="settingsTitle">Pengaturan</h2><p>Atur suara dan getaran saat bermain.</p><button type="button" class="settings-toggle" id="audioToggle" onclick="toggleAudioSetting()" aria-pressed="true"><span class="settings-icon" id="audioIcon">🔊</span><span><strong>Audio</strong><small id="audioStatus">On</small></span></button><button type="button" class="settings-toggle" id="vibrationToggle" onclick="toggleVibrationSetting()" aria-pressed="true"><span class="settings-icon" id="vibrationIcon">📳</span><span><strong>Getar</strong><small id="vibrationStatus">On</small></span></button><button type="button" onclick="closeSettings()">Selesai</button></div></div>
+<script>
+const letters=[['ا','Alif'],['ب','Ba'],['ت','Ta'],['ث','Tsa'],['ج','Jim'],['ح','Ha'],['خ','Kha'],['د','Dal'],['ذ','Dzal'],['ر','Ra'],['ز','Zai'],['س','Sin'],['ش','Syin'],['ص','Shad'],['ض','Dhad'],['ط','Tha'],['ظ','Zha'],['ع','‘Ain'],['غ','Ghain'],['ف','Fa'],['ق','Qaf'],['ك','Kaf'],['ل','Lam'],['م','Mim'],['ن','Nun'],['و','Wau'],['ه','Ha'],['ء','Hamzah'],['ي','Ya']];
+let index=0,matchIndex=1,stars=0,currentAudio=null,answered=false;
+const missionStars={1:0,2:0,3:0,4:0,5:0};
+const listenedLetters=new Set();
+function loadMission1Progress(){try{const saved=JSON.parse(localStorage.getItem("pnataMission1Listened")||"[]");saved.forEach(i=>{if(Number.isInteger(i)&&i>=0&&i<29)listenedLetters.add(i)})}catch(e){}}
+function markLetterListened(letterIndex){if(listenedLetters.has(letterIndex))return;listenedLetters.add(letterIndex);saveMission1Progress();if(listenedLetters.size===letters.length&&missionStars[1]!==3){completeMission1();openModal("MasyaAllah! Semua 29 huruf Hijaiyah sudah diputar. Misi Gerbang Hijaiyah berhasil diselesaikan dan kamu memperoleh 3 bintang. Tekan Next pada huruf Ya untuk kembali ke Peta Petualangan.")}}
+function saveMission1Progress(){try{localStorage.setItem("pnataMission1Listened",JSON.stringify([...listenedLetters]))}catch(e){}}
+function completeMission1(){if(missionStars[1]===3)return;missionStars[1]=3;saveGameProgress();markMissionCompleted(1);updateStarDisplays()}
+function loadGameProgress(){try{const saved=JSON.parse(localStorage.getItem("pnataMissionStars")||"{}");[1,2,3,4,5].forEach(n=>missionStars[n]=Math.max(0,Math.min(n===5?4:3,Number(saved[n])||0)))}catch(e){}updateStarDisplays()}
+function saveGameProgress(){try{localStorage.setItem("pnataMissionStars",JSON.stringify(missionStars))}catch(e){}}
+const missionCompletionKey="pnataMissionCompleted";
+const completedMissions=new Set();
+function loadMissionCompletions(){try{const saved=JSON.parse(localStorage.getItem(missionCompletionKey)||"[]");saved.forEach(n=>{if(Number.isInteger(n)&&n>=1&&n<=5)completedMissions.add(n)})}catch(e){}if(listenedLetters.size===letters.length)completedMissions.add(1);}
+function saveMissionCompletions(){try{localStorage.setItem(missionCompletionKey,JSON.stringify([...completedMissions].sort()))}catch(e){}}
+function markMissionCompleted(n){if(!completedMissions.has(n)){completedMissions.add(n);saveMissionCompletions()}updateMissionMapLocks()}
+function isMissionUnlocked(n){return n===1||completedMissions.has(n-1)}
+function updateMissionMapLocks(){document.querySelectorAll(".map-mission").forEach((button,i)=>{const n=i+1;const unlocked=isMissionUnlocked(n);button.disabled=!unlocked;button.setAttribute("aria-disabled",String(!unlocked));button.setAttribute("aria-label",unlocked?"Misi "+n+" terbuka":"Misi "+n+" terkunci. Selesaikan Misi "+(n-1)+" terlebih dahulu")})}
+function requireMission(n){if(isMissionUnlocked(n))return true;openModal("Misi "+n+" masih terkunci. Selesaikan Misi "+(n-1)+" terlebih dahulu untuk membukanya.");return false}
+function updateStarDisplays(){const total=Object.values(missionStars).reduce((sum,n)=>sum+n,0);stars=total;const top=document.getElementById("stars"),mapTotal=document.getElementById("mapTotalStars");if(top)top.textContent=total;if(mapTotal)mapTotal.textContent=total;const orderTotal=document.getElementById("orderStarTotal");if(orderTotal)orderTotal.textContent=total;[1,2,3,4,5].forEach(n=>{const group=document.querySelector(".map-stars-m"+n);if(group)group.querySelectorAll(".map-star").forEach((el,i)=>el.classList.toggle("earned",i<missionStars[n]))})}
+function awardMissionStar(mission){if(missionStars[mission]>=(mission===5?4:3))return;missionStars[mission]++;saveGameProgress();updateStarDisplays()}
+
+let audioEnabled=true,vibrationEnabled=true;loadGameProgress();loadMission1Progress();loadMissionCompletions();if(listenedLetters.size===letters.length)completeMission1();updateMissionMapLocks();
+try{audioEnabled=localStorage.getItem("pnataAudioEnabled")!=="false";vibrationEnabled=localStorage.getItem("pnataVibrationEnabled")!=="false"}catch(e){}
+function syncSettingsUI(){const a=document.getElementById("audioToggle"),v=document.getElementById("vibrationToggle");if(!a||!v)return;a.setAttribute("aria-pressed",String(audioEnabled));v.setAttribute("aria-pressed",String(vibrationEnabled));document.getElementById("audioIcon").textContent=audioEnabled?"🔊":"🔇";document.getElementById("audioStatus").textContent=audioEnabled?"On":"Off";document.getElementById("vibrationIcon").textContent=vibrationEnabled?"📳":"📴";document.getElementById("vibrationStatus").textContent=vibrationEnabled?"On":"Off"}
+function openSettings(){syncSettingsUI();document.getElementById("settingsModal").classList.add("open")}
+function closeSettings(){document.getElementById("settingsModal").classList.remove("open")}
+function toggleAudioSetting(){audioEnabled=!audioEnabled;try{localStorage.setItem("pnataAudioEnabled",String(audioEnabled))}catch(e){}if(!audioEnabled){stopLearnAudio();stopQuizAudio()}syncSettingsUI()}
+function toggleVibrationSetting(){vibrationEnabled=!vibrationEnabled;try{localStorage.setItem("pnataVibrationEnabled",String(vibrationEnabled))}catch(e){}syncSettingsUI()}
+function triggerVibration(pattern){if(!vibrationEnabled||!navigator.vibrate)return;try{navigator.vibrate(pattern||25)}catch(e){}}
+function stopLearnAudio(){if(currentAudio){currentAudio.pause();currentAudio.currentTime=0;currentAudio=null}}
+function stopQuizAudio(){if(quizAudio){quizAudio.pause();quizAudio.currentTime=0}const audioButton=document.getElementById('quizAudioButton');if(audioButton)audioButton.classList.remove('playing')}
+function show(id){if(id==='map')updateMissionMapLocks();if(id!=='learn')stopLearnAudio();if(id!=='quiz')stopQuizAudio();if(id!=='mission5'&&typeof stopM5Audio==='function')stopM5Audio();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const el=document.getElementById(id);if(el)el.classList.add('active');const topbar=document.querySelector('.topbar');if(topbar)topbar.style.display=['m5home','m5map','mission5','m5crown'].includes(id)?'none':'flex';if(id==='learn')renderLetter();if(id==='map')updateStarDisplays();if(id==='m5map')updateM5Map()}
+function renderLetter(){const l=letters[index];document.getElementById('arabic').textContent=l[0];document.getElementById('letterName').textContent=l[1];const pct=Math.round((index+1)/29*5);document.getElementById('learnDots').textContent='● '.repeat(Math.max(1,pct))+'○ '.repeat(5-Math.max(1,pct))}
+function moveLetter(n){stopLearnAudio();index=(index+n+letters.length)%letters.length;renderLetter()}
+function nextLearnLetter(){stopLearnAudio();if(index<letters.length-1){index++;renderLetter();return}if(listenedLetters.size===letters.length){completeMission1();show("map");return}const missing=letters.filter((letter,i)=>!listenedLetters.has(i)).map(letter=>letter[1]);openModal("Belum selesai, ya. Masih ada "+missing.length+" huruf yang belum diputar: "+missing.join(", ")+". Putar audio setiap huruf tersebut, lalu tekan Next pada huruf Ya untuk kembali ke peta.")}
+function playNameAudio(){if(!audioEnabled)return;const playedIndex=index;const audioPath='assets/audio/nama/'+String(index+1).padStart(2,'0')+'.mp3';if(currentAudio){currentAudio.pause();currentAudio.currentTime=0}currentAudio=new Audio(audioPath);currentAudio.onplaying=()=>markLetterListened(playedIndex);currentAudio.onerror=()=>openModal('Audio belum dapat diputar. Pastikan seluruh folder assets ikut diekstrak bersama index.html.');currentAudio.play().catch(()=>openModal('Audio belum dapat diputar. Pastikan seluruh folder assets ikut diekstrak bersama index.html.'))}
+let feedbackAudioContext=null;
+function playFeedback(kind){
+  if(!audioEnabled)return;
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  try{
+    if(!feedbackAudioContext)feedbackAudioContext=new AudioCtx();
+    const ctx=feedbackAudioContext;
+    if(ctx.state==='suspended')ctx.resume();
+    const now=ctx.currentTime;
+    const notes=kind==='correct'?[523.25,659.25,783.99]:[392.00,293.66];
+    notes.forEach((frequency,i)=>{
+      const start=now+i*(kind==='correct'?.12:.16);
+      const osc=ctx.createOscillator();
+      const gain=ctx.createGain();
+      osc.type=kind==='correct'?'sine':'triangle';
+      osc.frequency.setValueAtTime(frequency,start);
+      gain.gain.setValueAtTime(.0001,start);
+      gain.gain.exponentialRampToValueAtTime(kind==='correct'?.075:.055,start+.025);
+      gain.gain.exponentialRampToValueAtTime(.0001,start+.19);
+      osc.connect(gain);gain.connect(ctx.destination);
+      osc.start(start);osc.stop(start+.205);
+    });
+  }catch(e){/* Audio feedback is optional on browsers without Web Audio support. */}
+}
+function startMatch(){if(!requireMission(2))return;matchIndex=1;show('match');renderMatch()}
+function renderMatch(){answered=false;const target=letters[matchIndex];document.getElementById('matchPrompt').innerHTML='<span>Temukan huruf yang sama dengan</span><span class="prompt-arabic" lang="ar" dir="rtl">'+target[0]+'</span>';document.getElementById('matchFeedback').textContent='';document.getElementById('nextMatch').style.display='none';document.getElementById('nextMatch').textContent=matchIndex===letters.length-1?'Kembali ke Peta':'Lanjut →';let pool=[target];while(pool.length<4){const x=letters[Math.floor(Math.random()*letters.length)];if(!pool.some(a=>a[0]===x[0]))pool.push(x)}pool.sort(()=>Math.random()-.5);const box=document.getElementById('matchChoices');box.innerHTML='';pool.forEach(l=>{const b=document.createElement('button');b.className='choice';b.type='button';b.textContent=l[0];b.setAttribute('aria-label','Pilih huruf '+l[1]);b.onclick=()=>checkMatch(b,l[0]===target[0]);box.appendChild(b)})}
+function checkMatch(btn,correct){if(answered)return;answered=true;triggerVibration(correct?[35,35,60]:[90]);document.querySelectorAll('#matchChoices .choice').forEach(b=>b.disabled=true);if(correct){playFeedback('correct');btn.classList.add('correct');document.getElementById('matchFeedback').textContent='MasyaAllah, tepat! Kamu menemukan pasangannya.';awardMissionStar(2)}else{playFeedback('wrong');btn.classList.add('wrong');document.getElementById('matchFeedback').textContent='Belum tepat. Ayo lanjut berlatih!';document.querySelectorAll('#matchChoices .choice').forEach(b=>{if(b.textContent===letters[matchIndex][0])b.classList.add('correct')})}document.getElementById('nextMatch').style.display='block'}
+function nextMatch(){if(matchIndex===letters.length-1){markMissionCompleted(2);show('map');return}matchIndex++;renderMatch()}
+
+// Misi 3 – Hutan Tebak Suara: dengarkan nama huruf, lalu pilih bentuk hurufnya.
+let quizQuestions=[],quizRound=0,quizCorrect=0,quizAnswered=false,quizTarget=null,quizAudio=null,quizFinished=false;
+function shuffleArray(items){const copy=items.slice();for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy}
+function startQuiz(){if(!requireMission(3))return;stopQuizAudio();document.getElementById('winResult').classList.remove('open');quizQuestions=shuffleArray(letters.map((letter,i)=>i)).slice(0,10);quizRound=0;quizCorrect=0;quizFinished=false;show('quiz');renderQuizQuestion()}
+function renderQuizQuestion(){stopQuizAudio();quizAnswered=false;quizTarget=quizQuestions[quizRound];document.getElementById('quizProgress').textContent=(quizRound+1)+'/10';document.getElementById('quizInstruction').textContent='Dengarkan nama huruf, lalu pilih huruf yang tepat!';document.getElementById('quizFeedback').textContent='Tekan tombol suara untuk mendengarkan.';document.getElementById('quizNext').style.display='none';const audioButton=document.getElementById('quizAudioButton');audioButton.classList.remove('playing');audioButton.disabled=false;let options=[quizTarget];while(options.length<4){const candidate=Math.floor(Math.random()*letters.length);if(!options.includes(candidate))options.push(candidate)}options=shuffleArray(options);const choices=document.getElementById('quizChoices');choices.innerHTML='';options.forEach(optionIndex=>{const b=document.createElement('button');b.type='button';b.className='choice quiz-choice';b.textContent=letters[optionIndex][0];b.setAttribute('lang','ar');b.setAttribute('dir','rtl');b.setAttribute('aria-label','Pilih huruf '+letters[optionIndex][1]);b.dataset.letterIndex=String(optionIndex);b.addEventListener('click',()=>checkQuizAnswer(b,optionIndex===quizTarget));choices.appendChild(b)})}
+function playQuizAudio(){if(quizTarget===null||!audioEnabled)return;if(quizAudio){quizAudio.pause();quizAudio.currentTime=0}const audioPath='assets/audio/nama/'+String(quizTarget+1).padStart(2,'0')+'.mp3';quizAudio=new Audio(audioPath);const button=document.getElementById('quizAudioButton');button.classList.add('playing');quizAudio.onended=()=>button.classList.remove('playing');quizAudio.onerror=()=>{button.classList.remove('playing');document.getElementById('quizFeedback').textContent='Audio belum dapat diputar. Periksa folder assets/audio/nama.'};quizAudio.play().catch(()=>{button.classList.remove('playing');document.getElementById('quizFeedback').textContent='Tekan tombol suara sekali lagi untuk memutar audio.'})}
+function checkQuizAnswer(button,correct){if(quizAnswered)return;quizAnswered=true;triggerVibration(correct?[35,35,60]:[90]);stopQuizAudio();document.querySelectorAll('#quizChoices .quiz-choice').forEach(b=>b.disabled=true);if(correct){quizCorrect++;awardMissionStar(3);button.classList.add('correct');playFeedback('correct');document.getElementById('quizFeedback').textContent='MasyaAllah, benar! Hebat sekali!'}else{button.classList.add('wrong');playFeedback('wrong');document.querySelectorAll('#quizChoices .quiz-choice').forEach(b=>{if(b.dataset.letterIndex===String(quizTarget))b.classList.add('correct')});document.getElementById('quizFeedback').textContent='Belum tepat. Tidak apa-apa, terus belajar!'}document.getElementById('quizNext').style.display='block';document.getElementById('quizNext').textContent=quizRound===9?'Lihat Hasil':'Lanjut →'}
+function nextQuizQuestion(){if(quizFinished){show('map');return}if(!quizAnswered)return;if(quizRound<9){quizRound++;renderQuizQuestion();return}finishQuiz()}
+function finishQuiz(){stopQuizAudio();quizFinished=true;markMissionCompleted(3);document.getElementById('quizFeedback').textContent=quizCorrect===10?'MasyaAllah! Misi 3 selesai dengan sempurna!':quizCorrect>=7?'Alhamdulillah, Misi 3 berhasil diselesaikan dengan baik!':'Alhamdulillah, Misi 3 selesai. Terus berlatih agar semakin mengenal huruf Hijaiyah.';document.getElementById('quizNext').textContent='Kembali ke Peta';document.getElementById('quizNext').style.display='block'}
+
+
+// Misi 4 – Jembatan Urutan. Enam babak menyusun seluruh 29 huruf (5+5+5+5+5+4).
+const orderRounds=[];for(let i=0;i<letters.length;i+=5)orderRounds.push(letters.slice(i,i+5));
+let orderRoundIndex=0,orderPosition=0,orderCurrentChoices=[],orderCompletedRounds=0,orderSelectedIndices=[],orderHintAudio=null,orderVerified=false;
+function startOrderMission(){if(!requireMission(4))return;orderRoundIndex=0;orderPosition=0;orderCompletedRounds=0;orderSelectedIndices=[];orderVerified=false;if(orderHintAudio){orderHintAudio.pause();orderHintAudio.currentTime=0}document.getElementById('orderFinish').style.display='none';show('order');renderOrderRound()}
+function renderOrderRound(){const round=orderRounds[orderRoundIndex];orderPosition=0;orderSelectedIndices=[];orderVerified=false;const choices=round.map((letter,i)=>({letter,correctIndex:i}));while(choices.length<Math.min(5,round.length)){const candidates=letters.filter(letter=>!round.some(item=>item[0]===letter[0])&&!choices.some(item=>item.letter[0]===letter[0]));if(!candidates.length)break;const distractor=candidates[Math.floor(Math.random()*candidates.length)];choices.push({letter:distractor,correctIndex:-1})}orderCurrentChoices=shuffleArray(choices.slice(0,5));const checkButton=document.getElementById('orderCheck');checkButton.style.display='block';checkButton.disabled=true;checkButton.innerHTML='<span class="order-button-icon" aria-hidden="true">✓</span>';checkButton.className='order-check';checkButton.onclick=checkOrderAnswer;checkButton.setAttribute('aria-label','Cek Pengerjaan');document.getElementById('orderRound').textContent=(orderRoundIndex+1)+' / '+orderRounds.length;document.getElementById('orderProgressFill').style.width=(orderRoundIndex/orderRounds.length*100)+'%';document.getElementById('orderFeedback').textContent='';document.getElementById('orderFeedback').classList.remove('wrong');document.getElementById('orderNext').style.display='none';const slots=document.getElementById('orderSlots');slots.innerHTML='';for(let i=0;i<5;i++){const slot=document.createElement('div');slot.className='order-slot';slot.setAttribute('aria-label','Tempat huruf '+(i+1)+' dari lima');slots.appendChild(slot)}document.getElementById('orderChoices').setAttribute('aria-label','Pilihan '+orderCurrentChoices.length+' huruf');renderOrderChoiceCards() }
+function renderOrderChoiceCards(){const choicesContainer=document.getElementById('orderChoices');choicesContainer.innerHTML='';orderCurrentChoices.forEach(choice=>{const button=document.createElement('button');button.type='button';button.className='order-choice';button.innerHTML='<span class="glyph" lang="ar" dir="rtl"></span>';button.querySelector('.glyph').textContent=choice.letter[0];button.setAttribute('aria-label','Pilih huruf '+choice.letter[1]);button.addEventListener('click',()=>chooseOrderLetter(button,choice));choicesContainer.appendChild(button)})}
+function chooseOrderLetter(button,choice){if(orderVerified||orderPosition>=orderRounds[orderRoundIndex].length||button.disabled)return;orderSelectedIndices.push(choice.correctIndex);const slot=document.querySelectorAll('#orderSlots .order-slot')[orderPosition];slot.textContent=choice.letter[0];slot.classList.add('filled');button.disabled=true;orderPosition=orderSelectedIndices.length;document.getElementById('orderCheck').disabled=orderPosition!==orderRounds[orderRoundIndex].length;document.getElementById('orderFeedback').classList.remove('wrong');document.getElementById('orderFeedback').textContent='';document.getElementById('orderFeedback').textContent=orderPosition===orderRounds[orderRoundIndex].length?'Semua huruf sudah ditempatkan. Tekan Cek Pengerjaan!':'Huruf ditempatkan. Lanjutkan memilih huruf berikutnya.';}
+function checkOrderAnswer(){if(orderVerified){nextOrderRound();return}const round=orderRounds[orderRoundIndex];if(orderSelectedIndices.length!==round.length)return;const correct=orderSelectedIndices.every((value,index)=>value===index);if(!correct){const fb=document.getElementById('orderFeedback');fb.classList.add('wrong');const slots=[...document.querySelectorAll('#orderSlots .order-slot')];const salah=orderSelectedIndices.findIndex((v,i)=>v!==i);fb.textContent='Belum tepat. Cek huruf ke-'+(salah+1)+' dari kanan, lalu coba lagi.';orderSelectedIndices.forEach((v,i)=>{if(v!==i)slots[i].classList.add('salah')});document.getElementById('orderCheck').disabled=true;playFeedback('wrong');triggerVibration([80]);setTimeout(()=>{if(!slots[0].isConnected)return;slots.forEach(x=>{x.textContent='';x.classList.remove('filled','verified','salah')});document.querySelectorAll('#orderChoices .order-choice').forEach(x=>{x.disabled=false});orderSelectedIndices=[];orderPosition=0},1800);return}orderVerified=true;document.getElementById('orderFeedback').classList.remove('wrong');document.getElementById('orderFeedback').textContent='MasyaAllah, urutannya benar!';document.querySelectorAll('#orderSlots .order-slot').forEach(slot=>slot.classList.add('filled','verified'));document.querySelectorAll('#orderChoices .order-choice').forEach(button=>{button.disabled=true});playFeedback('correct');triggerVibration([30,30,45]);orderCompletedRounds=Math.max(orderCompletedRounds,orderRoundIndex+1);missionStars[4]=Math.max(missionStars[4],Math.min(3,Math.floor(orderCompletedRounds/2)));saveGameProgress();updateStarDisplays();document.getElementById('orderProgressFill').style.width=((orderRoundIndex+1)/orderRounds.length*100)+'%';const continueButton=document.getElementById('orderCheck');continueButton.style.display='block';continueButton.disabled=false;continueButton.textContent='Lanjut';continueButton.classList.add('order-continue');continueButton.onclick=nextOrderRound;continueButton.setAttribute('aria-label','Lanjut ke sesi berikutnya');document.getElementById('orderNext').style.display='none'}
+function playOrderHint(){if(!audioEnabled)return;const sessionStart=orderRoundIndex*5;const previousLetterIndex=orderPosition===0?Math.max(0,sessionStart-1):sessionStart+orderPosition-1;const audioIndex=Math.min(letters.length-1,previousLetterIndex);if(orderHintAudio){orderHintAudio.pause();orderHintAudio.currentTime=0}orderHintAudio=new Audio('assets/audio/nama/'+String(audioIndex+1).padStart(2,'0')+'.mp3');orderHintAudio.onerror=()=>openModal('Audio petunjuk belum dapat diputar. Pastikan folder assets/audio/nama tersedia.');orderHintAudio.play().catch(()=>openModal('Audio petunjuk belum dapat diputar. Pastikan folder assets/audio/nama tersedia.'))}
+function nextOrderRound(){if(!orderVerified)return;if(orderRoundIndex<orderRounds.length-1){orderRoundIndex++;renderOrderRound();return}missionStars[4]=3;saveGameProgress();markMissionCompleted(4);updateStarDisplays();document.getElementById('orderFinish').style.display='grid'}
+
+// Misi 5 – Istana Juara. Semua audio merujuk folder assets/audio/nama (audio seimbang).
+const m5RoomNames=['Pengenalan','Pasangan','Pendengaran','Urutan'];
+const m5RoomIcons=['♜','◇','♫','⇄'];
+let m5Room=0,m5Question=0,m5Correct=false,m5Target=0,m5Options=[],m5Audio=null,m5OrderSequence=[],m5OrderSelected=[],m5OrderStarts=[];
+const m5ProgressKey='pnataMission5Progress';
+function getM5Progress(){try{const x=JSON.parse(localStorage.getItem(m5ProgressKey)||'{}');return {unlocked:Math.max(0,Math.min(4,Number(x.unlocked)||0))}}catch(e){return {unlocked:0}}}
+function saveM5Progress(){try{localStorage.setItem(m5ProgressKey,JSON.stringify({unlocked:Math.max(getM5Progress().unlocked,m5Room+1)}))}catch(e){}}
+function startMission5(){if(!requireMission(5))return;m5Room=0;m5Question=0;show('m5home')}
+function openM5Map(){updateM5Map();show('m5map')}
+function updateM5Map(){const progress=getM5Progress();const host=document.getElementById('m5MapProgress');if(host){host.innerHTML='';const labels=[['ا','Pengenalan'],['⇄','Pasangan'],['♫','Pendengaran'],['١٢٣٤','Urutan']];labels.forEach(([icon,label],i)=>{const item=document.createElement('div');item.className='m5-room-label m5-room-label-'+i;item.innerHTML='<span class="m5-room-name"></span>';item.querySelector('.m5-room-name').textContent=label;host.appendChild(item);const symbol=document.createElement('div');symbol.className='m5-room-symbol m5-room-symbol-'+i;symbol.textContent=icon;symbol.setAttribute('aria-hidden','true');host.appendChild(symbol)})}document.querySelectorAll('.m5-door').forEach((b,i)=>{b.disabled=i>progress.unlocked;b.style.opacity=i>progress.unlocked?'.55':'1';b.style.cursor=i>progress.unlocked?'not-allowed':'pointer'})}
+function enterM5Room(room){const progress=getM5Progress();if(room>progress.unlocked)return;m5Room=room;m5Question=0;m5OrderStarts=shuffleArray(Array.from({length:26},(_,i)=>i)).slice(0,5);show('mission5');renderM5Question()}
+function replayM5(){m5Room=0;m5Question=0;show('m5home')}
+function stopM5Audio(){if(m5Audio){m5Audio.pause();m5Audio.currentTime=0;m5Audio=null}}
+function makeM5Options(target,count=4){const a=[target];while(a.length<count){const n=Math.floor(Math.random()*letters.length);if(!a.includes(n))a.push(n)}return shuffleArray(a)}
+function renderM5Question(){stopM5Audio();m5Correct=false;m5OrderSelected=[];const room=m5Room;const prompt=document.getElementById('m5Prompt'),sub=document.getElementById('m5Subprompt'),audio=document.getElementById('m5Audio'),choices=document.getElementById('m5Choices'),slots=document.getElementById('m5OrderSlots'),instruction=document.getElementById('m5Instruction');const art=document.getElementById('m5RoomArt');art.src='assets/mockup/misi-5-istana-juara/'+['03-Ruang-1-Gerbang-Pengenalan.png','04-Ruang-2-Pasangan.png','05-Ruang-3-Pendengaran.png','06-Ruang-4-Urutan.png'][room];art.alt='Latar ruang '+m5RoomNames[room];document.getElementById('m5RoomBoard').dataset.room=String(room);slots.style.display='none';slots.innerHTML='';document.getElementById('m5RoomComplete').style.display='none';document.getElementById('m5Feedback').className='m5-feedback';document.getElementById('m5Feedback').textContent='';document.getElementById('m5Continue').disabled=true;document.getElementById('m5Continue').style.display='none';audio.style.display='none';choices.innerHTML='';prompt.textContent='';sub.textContent='';instruction.textContent='';prompt.style.display='grid';sub.style.display='block';instruction.style.display='none';m5Target=Math.floor(Math.random()*letters.length);
+ if(room===0){prompt.textContent=letters[m5Target][0];sub.style.display='none';m5Options=makeM5Options(m5Target);m5Options.forEach(i=>addM5Choice(letters[i][1],i===m5Target,false));}
+ if(room===1){prompt.textContent=letters[m5Target][0];sub.textContent='Temukan pasangan yang sama.';m5Options=makeM5Options(m5Target);m5Options.forEach(i=>addM5Choice(letters[i][0],i===m5Target,true));}
+ if(room===2){prompt.style.display='none';sub.textContent='Tekan tombol suara untuk mendengarkan.';audio.style.display='grid';m5Options=makeM5Options(m5Target);m5Options.forEach(i=>addM5Choice(letters[i][0],i===m5Target,true));}
+ if(room===3){prompt.style.display='none';sub.style.display='none';instruction.style.display='grid';instruction.textContent='Susun empat huruf sesuai urutan Hijaiyah!';const startIndex=m5OrderStarts[m5Question];m5Target=startIndex;m5OrderSequence=[0,1,2,3].map(offset=>startIndex+offset);m5Options=shuffleArray(m5OrderSequence.slice());slots.style.display='flex';for(let j=0;j<4;j++){const slot=document.createElement('div');slot.className='m5-order-slot';slot.textContent='';slots.appendChild(slot)}m5Options.forEach(i=>addM5Choice(letters[i][0],false,true));}
+ }
+function addM5Choice(label,isCorrect,arabic){const b=document.createElement('button');b.type='button';b.className='m5-choice'+(arabic?' arabic':'');b.textContent=label;b.addEventListener('click',()=>handleM5Choice(b,isCorrect));document.getElementById('m5Choices').appendChild(b)}
+function handleM5Choice(button,correct){if(m5Correct)return;if(m5Room===3){const idx=m5OrderSelected.length;const expected=m5OrderSequence[idx];const selected=letters.findIndex(l=>l[0]===button.textContent);if(selected!==expected){button.classList.add('wrong');document.getElementById('m5Feedback').className='m5-feedback wrong';document.getElementById('m5Feedback').textContent='Belum tepat. Coba lagi dari huruf pertama.';playFeedback('wrong');triggerVibration([80]);setTimeout(()=>button.classList.remove('wrong'),450);m5OrderSelected=[];document.querySelectorAll('#m5OrderSlots .m5-order-slot').forEach(x=>{x.textContent='؟';x.classList.remove('filled')});document.querySelectorAll('#m5Choices .m5-choice').forEach(x=>{x.disabled=false;x.classList.remove('correct')});return;}m5OrderSelected.push(selected);button.disabled=true;button.classList.add('correct');const slot=document.querySelectorAll('#m5OrderSlots .m5-order-slot')[idx];if(slot){slot.textContent=letters[selected][0];slot.classList.add('filled')}document.getElementById('m5Feedback').textContent=m5OrderSelected.length===4?'MasyaAllah! Urutannya benar!':'Tepat! Pilih huruf berikutnya.';if(m5OrderSelected.length===4)finishM5Question();return;}
+ if(correct){m5Correct=true;button.classList.add('correct');document.querySelectorAll('#m5Choices .m5-choice').forEach(b=>b.disabled=true);document.getElementById('m5Feedback').className='m5-feedback';document.getElementById('m5Feedback').textContent='MasyaAllah! Jawabanmu benar!';playFeedback('correct');triggerVibration([30,30,55]);setTimeout(()=>continueM5(),750);}else{button.classList.add('wrong');document.getElementById('m5Feedback').className='m5-feedback wrong';document.getElementById('m5Feedback').textContent='Belum tepat. Tidak apa-apa, coba lagi!';playFeedback('wrong');triggerVibration([80]);setTimeout(()=>button.classList.remove('wrong'),450);}}
+function finishM5Question(){m5Correct=true;document.querySelectorAll('#m5Choices .m5-choice').forEach(b=>b.disabled=true);setTimeout(()=>continueM5(),750);playFeedback('correct');triggerVibration([30,30,55]);}
+function playM5Audio(){if(!audioEnabled)return;stopM5Audio();m5Audio=new Audio('assets/audio/nama/'+String(m5Target+1).padStart(2,'0')+'.mp3');m5Audio.onerror=()=>{document.getElementById('m5Feedback').textContent='Audio tidak dapat diputar. Periksa assets/audio/nama.'};m5Audio.play().catch(()=>{document.getElementById('m5Feedback').textContent='Tekan tombol dengarkan sekali lagi.'});}
+function continueM5(){if(!m5Correct)return;if(m5Question<4){m5Question++;renderM5Question();return;}completeM5Room();}
+function completeM5Room(){stopM5Audio();if(missionStars[5]<m5Room+1){missionStars[5]=m5Room+1;saveGameProgress();updateStarDisplays();}saveM5Progress();document.getElementById('m5CompleteTitle').textContent=m5Room===3?'MasyaAllah! Istana Ditaklukkan!':'MasyaAllah! Hebat sekali!';document.getElementById('m5CompleteText').textContent='Kamu berhasil menjawab lima tantangan di '+m5RoomNames[m5Room]+'.';document.getElementById('m5RoomNext').textContent=m5Room===3?'Lihat Penobatan Juara':'Kembali ke Peta Ruangan';document.getElementById('m5RoomComplete').style.display='grid';}
+function advanceM5Room(){document.getElementById('m5RoomComplete').style.display='none';if(m5Room<3){m5Room++;m5Question=0;openM5Map();return;}showM5Crowning();}
+function showM5Crowning(){stopM5Audio();markMissionCompleted(5);show('m5crown');const total=Object.values(missionStars).reduce((a,b)=>a+b,0);document.getElementById('m5FinalTotal').textContent=total;document.getElementById('m5Recap').innerHTML=[1,2,3,4,5].map(n=>'<div><strong>'+missionStars[n]+' ★</strong></div>').join('');}
+
+function openHelp(){openModal('Petunjuk: tekan Mulai untuk membuka peta. Pilih Gerbang Hijaiyah untuk mengenal 29 huruf dan tombol Dengar Nama untuk mendengarkan audio. Pilih Lembah Pasangan untuk mencocokkan huruf. Pilih Jembatan Urutan untuk menyusun huruf sesuai urutan Hijaiyah. Istana Juara adalah tantangan terakhir dengan empat ruang dan dua puluh soal.')}
+function lockedMission(n){openModal('Misi '+n+' belum diaktifkan. Tampilan dan mekanismenya akan dikembangkan setelah tahap integrasi visual ini.')}
+function openModal(message){document.getElementById('modalText').textContent=message;document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script></body></html>
