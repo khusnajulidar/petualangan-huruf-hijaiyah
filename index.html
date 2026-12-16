@@ -724,12 +724,76 @@ button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:4px sol
 
 /* PERBAIKAN 3 BUG */
 .learn-say{left:26%;top:72%;width:49%;height:12%;border-radius:30px;z-index:7}
-#match .match-target{flex-wrap:nowrap;font-size:clamp(.75rem,3.6vw,1.35rem);padding:2px 10px}
-#match .match-target .prompt-arabic{flex:none;font-size:clamp(1.8rem,8.5vw,2.8rem);line-height:1}
 #order .order-feedback{display:grid!important;left:15%;width:70%;top:61%;min-height:0;padding:.5% 2%;border-radius:99px;background:#fff8e5;border:2px solid #299c67;font-size:clamp(.6rem,1.8vw,1.1rem)}
 #order .order-feedback:empty{display:none!important}
 #order .order-feedback.wrong{border-color:#c4472f}
 #order .order-slot.salah{color:#c4472f;text-shadow:0 0 8px #fff}
+
+/* MISI 2: Lembah Pasangan */
+.m2-board{position:relative;container-type:inline-size;margin:0 auto;overflow:hidden;border-radius:20px;aspect-ratio:16/9;width:min(100%,calc((100dvh - 64px)*16/9))}
+.m2-board *{box-sizing:border-box}
+.m2-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.m2-back{position:absolute;left:2.5%;top:3%;width:max(44px,6cqw);aspect-ratio:1;border-radius:50%;border:3px solid #f3cf6b;background:#08766d;color:#fff;font-size:max(1.3rem,3cqw);font-weight:900;cursor:pointer}
+.m2-title{position:absolute;left:30%;right:30%;top:3%;margin:0;padding:.3em 0;text-align:center;border-radius:99px;border:3px solid #f3cf6b;background:#08766d;color:#fff;font-size:2.8cqw}
+.m2-target{position:absolute;left:25%;right:25%;top:16%;height:18%;display:flex;align-items:center;justify-content:center;gap:2cqw;padding:0 2cqw;text-align:center;border-radius:18px;border:3px solid #e7bd72;background:#fff5dfee;color:#4a3410;font-weight:800;font-size:2.2cqw}
+.m2-target .prompt-arabic{flex:none;font-family:"Noto Naskh Arabic","Amiri","Times New Roman",serif;font-size:6cqw;line-height:1;color:#075f55}
+.m2-cards{position:absolute;left:28%;right:28%;top:39%;bottom:14%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2cqw}
+.m2-cards .choice{width:100%;height:100%;min-height:0;margin:0;padding:0;font-size:6cqw;line-height:1}
+.m2-feedback{position:absolute;left:22%;right:22%;bottom:7%;text-align:center;font-weight:900;font-size:2cqw;color:#064e45}
+.m2-feedback:not(:empty){background:#fff5dff2;border-radius:99px;padding:.2em .6em}
+#nextMatch{position:absolute;right:3%;bottom:4%;border:3px solid #fff0b0;border-radius:99px;background:linear-gradient(#ffdc63,#f5a51d);padding:.5em 1.1em;font-weight:900;font-size:max(.9rem,2cqw);cursor:pointer}
+@media (orientation:portrait){
+.m2-board{aspect-ratio:9/16;width:min(100%,calc((100dvh - 64px)*9/16))}
+.m2-title{left:21%;right:5%;top:2.5%;font-size:6cqw}
+.m2-back{top:2%}
+.m2-target{left:8%;right:8%;top:11%;height:14%;font-size:5cqw}
+.m2-target .prompt-arabic{font-size:15cqw}
+.m2-cards{left:9%;right:9%;top:51%;bottom:16%;gap:4cqw}
+.m2-cards .choice{font-size:15cqw}
+.m2-feedback{left:6%;right:6%;bottom:10%;font-size:4.2cqw}
+#nextMatch{left:30%;right:30%;bottom:2.5%;font-size:5cqw}
+}
+
+/* MISI 1, MISI 3, LAYAR HASIL */
+.l1-card{position:absolute;left:33%;right:33%;top:22%;height:36%;display:grid;place-items:center;border-radius:5cqw;border:3px solid #e7bd72;background:#fff5dff0;color:#075f55;font-family:"Noto Naskh Arabic","Amiri","Times New Roman",serif;font-size:17cqw;line-height:1;direction:rtl}
+.l1-name{position:absolute;left:38%;right:38%;top:60%;height:9%;display:grid;place-items:center;border-radius:99px;border:3px solid #e7bd72;background:#fff5dff0;color:#08745d;font-weight:900;font-size:3.6cqw}
+.l1-say{position:absolute;left:32%;right:32%;top:72%;height:10%;white-space:nowrap;border:3px solid #d4f29b;border-radius:99px;background:linear-gradient(#1ca96c,#08765c);color:#fff;font-weight:900;font-size:2.2cqw;cursor:pointer;box-shadow:0 .5cqw 0 #075443}
+.l1-nav{position:absolute;top:36%;width:max(44px,7cqw);aspect-ratio:1;border-radius:50%;border:3px solid #f3cf6b;background:linear-gradient(#ffdc63,#f5a51d);color:#5a3a05;font-size:max(1.6rem,4.5cqw);font-weight:900;line-height:1;cursor:pointer;padding:0 0 .6cqw}
+.l1-prev{left:21%}.l1-next{right:21%}
+.l1-dots{position:absolute;left:40%;right:40%;bottom:5%;text-align:center;border-radius:99px;background:#08766dcc;color:#fff;font-size:2cqw;padding:.2em 0}
+#quiz .m2-title{left:32%;right:32%}
+.q3-chip{position:absolute;right:2.5%;top:3%;width:11cqw;padding:.5cqw 0;text-align:center;border-radius:99px;border:3px solid #f3cf6b;background:#08766d;color:#fff;font-weight:900;font-size:2.4cqw}
+.q3-audio{position:absolute;left:46.5%;top:14%;width:max(52px,8cqw);aspect-ratio:1;border-radius:50%;border:3px solid #f7d878;background:linear-gradient(#20b77d,#08765e);color:#fff;font-size:max(1.4rem,4.2cqw);cursor:pointer;box-shadow:0 .5cqw 0 #075447}
+.q3-audio.playing{animation:q3pulse .75s ease-in-out infinite alternate}
+@keyframes q3pulse{from{transform:scale(1)}to{transform:scale(1.1)}}
+.q3-inst{position:absolute;left:20%;right:20%;top:31%;height:8%;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:99px;border:3px solid #e7bd72;background:#fff5dfee;color:#4a3410;font-weight:800;font-size:1.85cqw;padding:0 2cqw}
+#quiz .m2-cards{top:42%}
+#quizNext{position:absolute;right:3%;bottom:4%;border:3px solid #fff0b0;border-radius:99px;background:linear-gradient(#ffdc63,#f5a51d);padding:.5em 1.1em;font-weight:900;font-size:max(.9rem,2cqw);cursor:pointer}
+.gw-result{position:absolute;inset:0;display:none}
+.gw-result.open{display:block}
+.gw-card{position:absolute;left:26%;right:26%;top:33%;bottom:8%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;padding:1.5cqw;overflow:hidden;text-align:center;border-radius:4cqw;border:4px solid #e8bd54;background:linear-gradient(#fff9e9f2,#ffedc9f2);color:#174b46}
+.gw-card h2{margin:0;color:#08745d;font-size:2.5cqw;line-height:1.15}
+.gw-score{font-size:4.2cqw;font-weight:900;color:#a96c0a;white-space:nowrap;line-height:1.1}
+.gw-card p{margin:0;font-weight:700;font-size:1.7cqw;line-height:1.2}
+.gw-btns{display:flex;gap:2cqw;justify-content:center}
+.gw-btns button{border:3px solid #fff0b0;border-radius:99px;background:linear-gradient(#ffdc63,#f5a51d);padding:.4em 1em;font-weight:900;font-size:max(.8rem,2cqw);cursor:pointer;white-space:nowrap}
+@media (orientation:portrait){
+.l1-card{left:22%;right:22%;top:40%;height:22%;font-size:28cqw;border-radius:8cqw}
+.l1-name{left:28%;right:28%;top:64%;height:6.5%;font-size:8cqw}
+.l1-say{left:14%;right:14%;top:73%;height:7%;font-size:5.2cqw}
+.l1-nav{top:48%;width:13cqw;font-size:9cqw}
+.l1-prev{left:3%}.l1-next{right:3%}
+.l1-dots{left:28%;right:28%;bottom:6%;font-size:4cqw}
+#quiz .m2-title{left:21%;right:31%}
+.q3-chip{right:4%;top:2.5%;width:22cqw;font-size:5.5cqw}
+.q3-audio{left:41%;top:10%;width:18cqw;font-size:9cqw}
+.q3-inst{left:7%;right:7%;top:22%;height:8%;font-size:4.2cqw}
+#quizNext{left:30%;right:30%;bottom:2.5%;font-size:5cqw}
+#quiz .m2-cards{top:51%;bottom:19%}
+.gw-card{left:7%;right:7%;top:40%;bottom:8%;gap:2.5cqw;border-radius:8cqw;padding:5cqw}
+.gw-card h2{font-size:5.6cqw}.gw-score{font-size:9cqw}.gw-card p{font-size:3.9cqw}
+.gw-btns{gap:3cqw}.gw-btns button{font-size:4.6cqw}
+}
 </style></head><body><main class="app">
 <header class="topbar"><div class="brand">P’Nata <span style="color:#b17b0d">|</span> Petualangan Huruf Hijaiyah</div><div class="score">⭐ <span id="stars">0</span></div></header>
 <section id="home" class="screen active"><div class="artboard home-board"><img src="assets/mockup/home.webp" alt="Halaman pembuka P’Nata Petualangan Huruf Hijaiyah"><img class="brand-watermark wm-home" src="assets/brand/PNata_Ikon_HQ_4x.png" alt=""><button class="hit home-start" aria-label="Mulai petualangan" onclick="show('map')"></button><button class="hit home-learn" aria-label="Belajar huruf" onclick="show('learn')"></button><button class="hit home-help" aria-label="Petunjuk" onclick="openHelp()"></button><button class="hit home-settings" aria-label="Pengaturan" onclick="openSettings()"></button></div></section>
@@ -739,23 +803,9 @@ button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:4px sol
 <div class="map-stars-m3" aria-label="Bintang Misi 3"><span class="map-star">★</span><span class="map-star">★</span><span class="map-star">★</span></div>
 <div class="map-stars-m4" aria-label="Bintang Misi 4"><span class="map-star">★</span><span class="map-star">★</span><span class="map-star">★</span></div>
 <div class="map-stars-m5" aria-label="Bintang Misi 5"><span class="map-star">★</span><span class="map-star">★</span><span class="map-star">★</span><span class="map-star">★</span></div><button class="hit map-home" aria-label="Beranda" onclick="show('home')"></button><button class="hit map-mission map-m1" aria-label="Misi 1 Gerbang Hijaiyah" onclick="show('learn')"></button><button class="hit map-mission map-m2" aria-label="Misi 2 Lembah Pasangan" onclick="startMatch()"></button><button class="hit map-mission map-m3" aria-label="Misi 3 Hutan Tebak Suara" onclick="startQuiz()"></button><button class="hit map-mission map-m4" aria-label="Misi 4 Jembatan Urutan" onclick="startOrderMission()"></button><button class="hit map-mission map-m5" aria-label="Misi 5 Istana Juara" onclick="startMission5()"></button></div><p class="screen-note">Pilih lokasi petualangan dan selesaikan setiap tantangan untuk mengumpulkan bintang.</p></section>
-<section id="learn" class="screen"><div class="artboard learn-board"><img src="assets/mockup/learn.webp" alt="Tampilan pengenalan huruf Hijaiyah"><img class="brand-watermark wm-learn" src="assets/brand/PNata_Ikon_HQ_4x.png" alt=""><div class="learn-letter" id="arabic" lang="ar">ا</div><div class="learn-name" id="letterName">Alif</div><button class="hit mission-back learn-back" aria-label="Kembali ke peta" onclick="show('map')"></button><button class="hit learn-audio" aria-label="Dengar nama huruf" onclick="playNameAudio()"></button><button class="hit learn-say" aria-label="Dengarkan pelafalan" onclick="playNameAudio()"></button><button class="hit learn-prev" aria-label="Huruf sebelumnya" onclick="moveLetter(-1)"></button><button class="hit learn-next" aria-label="Huruf berikutnya" onclick="nextLearnLetter()"></button><div class="learn-dots" id="learnDots">● ○ ○ ○ ○</div></div></section>
-<section id="match" class="screen"><div class="artboard match-board"><img src="assets/mockup/match.webp" alt="Tampilan permainan pasangkan huruf"><img class="brand-watermark wm-match" src="assets/brand/PNata_Ikon_HQ_4x.png" alt=""><div class="match-target" id="matchPrompt">Temukan huruf yang sama dengan ب</div><button class="hit mission-back match-back" aria-label="Kembali ke peta" onclick="show('map')"></button><div class="match-clean-layer" aria-hidden="true"></div><div class="match-cards" id="matchChoices"></div><div class="feedback" id="matchFeedback" aria-live="polite"></div><button class="next-match" id="nextMatch" onclick="nextMatch()" style="display:none">Lanjut →</button></div></section>
-<section id="quiz" class="screen">
-<div class="artboard quiz-board">
-<img src="assets/mockup/quiz.webp" alt="Latar permainan Hutan Tebak Suara">
-<img class="brand-watermark wm-quiz" src="assets/brand/PNata_Ikon_HQ_4x.png" alt="">
-<button class="hit mission-back quiz-back" aria-label="Kembali ke peta" onclick="show('map')"></button>
-<div class="quiz-progress" id="quizProgress">1/10</div>
-<div class="quiz-panel" aria-hidden="true"></div>
-<div class="quiz-instruction" id="quizInstruction">Dengarkan nama huruf, lalu pilih huruf yang tepat!</div>
-<button class="quiz-audio" id="quizAudioButton" type="button" aria-label="Putar audio nama huruf" onclick="playQuizAudio()"></button>
-<div class="quiz-choices" id="quizChoices"></div>
-<div class="quiz-feedback" id="quizFeedback" aria-live="polite">Tekan tombol suara untuk mendengarkan.</div>
-<button class="quiz-next" id="quizNext" type="button" onclick="nextQuizQuestion()" style="display:none">Lanjut →</button>
-
-</div>
-</section>
+<section id="learn" class="screen"><div class="m2-board"><picture><source media="(orientation:portrait)" srcset="assets/mockup/learn-portrait.webp"><img class="m2-bg" src="assets/mockup/learn-landscape.webp" alt=""></picture><button class="m2-back" aria-label="Kembali ke peta" onclick="show('map')">←</button><h2 class="m2-title">Kenali Huruf</h2><div class="l1-card" id="arabic" lang="ar">ا</div><div class="l1-name" id="letterName">Alif</div><button class="l1-nav l1-prev" aria-label="Huruf sebelumnya" onclick="moveLetter(-1)">‹</button><button class="l1-say" onclick="playNameAudio()">🔊 Dengarkan pelafalan</button><button class="l1-nav l1-next" aria-label="Huruf berikutnya" onclick="nextLearnLetter()">›</button><div class="l1-dots" id="learnDots">● ○ ○ ○ ○</div></div></section>
+<section id="match" class="screen"><div class="m2-board"><picture><source media="(orientation:portrait)" srcset="assets/mockup/match-portrait.webp"><img class="m2-bg" src="assets/mockup/match-landscape.webp" alt=""></picture><button class="m2-back" aria-label="Kembali ke peta" onclick="show('map')">←</button><h2 class="m2-title">Pasangkan Huruf</h2><div class="m2-target" id="matchPrompt">Temukan huruf yang sama dengan ب</div><div class="m2-cards" id="matchChoices"></div><div class="m2-feedback" id="matchFeedback" aria-live="polite"></div><button id="nextMatch" onclick="nextMatch()" style="display:none">Lanjut →</button></div></section>
+<section id="quiz" class="screen"><div class="m2-board"><picture><source media="(orientation:portrait)" srcset="assets/mockup/quiz-portrait.webp"><img class="m2-bg" src="assets/mockup/quiz-landscape.webp" alt=""></picture><button class="m2-back" aria-label="Kembali ke peta" onclick="show('map')">←</button><h2 class="m2-title">Tebak Huruf</h2><div class="q3-chip" id="quizProgress">1/10</div><button class="q3-audio" id="quizAudioButton" type="button" aria-label="Putar audio nama huruf" onclick="playQuizAudio()">🔊</button><div class="q3-inst" id="quizInstruction">Dengarkan nama huruf, lalu pilih huruf yang tepat!</div><div class="m2-cards" id="quizChoices"></div><div class="m2-feedback" id="quizFeedback" aria-live="polite">Tekan tombol suara untuk mendengarkan.</div><button id="quizNext" type="button" onclick="nextQuizQuestion()" style="display:none">Lanjut →</button></div></section>
 <section id="order" class="screen">
 <div class="order-board order-mockup-board" role="region" aria-label="Misi 4 Jembatan Urutan">
   <img class="order-mockup-full" src="assets/mockup/Order.png" alt="Tampilan Jembatan Urutan">
@@ -824,7 +874,7 @@ button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:4px sol
   <button class="m5-hit m5-crown-replay" type="button" onclick="replayM5()" aria-label="Mainkan Istana Juara lagi"></button>
  </div>
 </section>
-<section id="win" class="screen"><div class="artboard win-board"><img src="assets/mockup/win.webp" alt="Latar halaman hasil petualangan"><img class="brand-watermark wm-win" src="assets/brand/PNata_Ikon_HQ_4x.png" alt=""><div class="win-result" id="winResult" role="status" aria-live="polite"><div class="win-result-card"><h2>MasyaAllah! Misi 3 selesai!</h2><div class="win-result-score" id="winFinalScore">0 dari 10 benar</div><p id="winFinalMessage">Terus berlatih mengenali nama huruf Hijaiyah, ya!</p><button type="button" aria-label="Beranda" onclick="show(&quot;home&quot;)">Beranda</button><button type="button" aria-label="Main lagi" onclick="show(&quot;map&quot;)">Main Lagi</button></div></div></div></section>
+<section id="win" class="screen"><div class="m2-board"><picture><source media="(orientation:portrait)" srcset="assets/mockup/win-portrait.webp"><img class="m2-bg" src="assets/mockup/win-landscape.webp" alt=""></picture><div class="gw-result" id="winResult" role="status" aria-live="polite"><div class="gw-card"><h2>MasyaAllah! Misi 3 selesai!</h2><div class="gw-score" id="winFinalScore">0 dari 10 benar</div><p id="winFinalMessage">Terus berlatih mengenali nama huruf Hijaiyah, ya!</p><div class="gw-btns"><button type="button" onclick="show('home')">Beranda</button><button type="button" onclick="startQuiz()">Main Lagi</button></div></div></div></div></section>
 </main>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><h2 id="modalTitle">Petunjuk Petualangan</h2><p id="modalText">Kenali huruf Hijaiyah, dengarkan nama huruf, lalu selesaikan misi untuk mengumpulkan bintang.</p><button onclick="closeModal()">Mengerti</button></div></div>
 <div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="modal-card settings-card"><h2 id="settingsTitle">Pengaturan</h2><p>Atur suara dan getaran saat bermain.</p><button type="button" class="settings-toggle" id="audioToggle" onclick="toggleAudioSetting()" aria-pressed="true"><span class="settings-icon" id="audioIcon">🔊</span><span><strong>Audio</strong><small id="audioStatus">On</small></span></button><button type="button" class="settings-toggle" id="vibrationToggle" onclick="toggleVibrationSetting()" aria-pressed="true"><span class="settings-icon" id="vibrationIcon">📳</span><span><strong>Getar</strong><small id="vibrationStatus">On</small></span></button><button type="button" onclick="closeSettings()">Selesai</button></div></div>
@@ -903,7 +953,7 @@ function renderQuizQuestion(){stopQuizAudio();quizAnswered=false;quizTarget=quiz
 function playQuizAudio(){if(quizTarget===null||!audioEnabled)return;if(quizAudio){quizAudio.pause();quizAudio.currentTime=0}const audioPath='assets/audio/nama/'+String(quizTarget+1).padStart(2,'0')+'.mp3';quizAudio=new Audio(audioPath);const button=document.getElementById('quizAudioButton');button.classList.add('playing');quizAudio.onended=()=>button.classList.remove('playing');quizAudio.onerror=()=>{button.classList.remove('playing');document.getElementById('quizFeedback').textContent='Audio belum dapat diputar. Periksa folder assets/audio/nama.'};quizAudio.play().catch(()=>{button.classList.remove('playing');document.getElementById('quizFeedback').textContent='Tekan tombol suara sekali lagi untuk memutar audio.'})}
 function checkQuizAnswer(button,correct){if(quizAnswered)return;quizAnswered=true;triggerVibration(correct?[35,35,60]:[90]);stopQuizAudio();document.querySelectorAll('#quizChoices .quiz-choice').forEach(b=>b.disabled=true);if(correct){quizCorrect++;awardMissionStar(3);button.classList.add('correct');playFeedback('correct');document.getElementById('quizFeedback').textContent='MasyaAllah, benar! Hebat sekali!'}else{button.classList.add('wrong');playFeedback('wrong');document.querySelectorAll('#quizChoices .quiz-choice').forEach(b=>{if(b.dataset.letterIndex===String(quizTarget))b.classList.add('correct')});document.getElementById('quizFeedback').textContent='Belum tepat. Tidak apa-apa, terus belajar!'}document.getElementById('quizNext').style.display='block';document.getElementById('quizNext').textContent=quizRound===9?'Lihat Hasil':'Lanjut →'}
 function nextQuizQuestion(){if(quizFinished){show('map');return}if(!quizAnswered)return;if(quizRound<9){quizRound++;renderQuizQuestion();return}finishQuiz()}
-function finishQuiz(){stopQuizAudio();quizFinished=true;markMissionCompleted(3);document.getElementById('quizFeedback').textContent=quizCorrect===10?'MasyaAllah! Misi 3 selesai dengan sempurna!':quizCorrect>=7?'Alhamdulillah, Misi 3 berhasil diselesaikan dengan baik!':'Alhamdulillah, Misi 3 selesai. Terus berlatih agar semakin mengenal huruf Hijaiyah.';document.getElementById('quizNext').textContent='Kembali ke Peta';document.getElementById('quizNext').style.display='block'}
+function finishQuiz(){stopQuizAudio();quizFinished=true;markMissionCompleted(3);document.getElementById('quizFeedback').textContent=quizCorrect===10?'MasyaAllah! Misi 3 selesai dengan sempurna!':quizCorrect>=7?'Alhamdulillah, Misi 3 berhasil diselesaikan dengan baik!':'Alhamdulillah, Misi 3 selesai. Terus berlatih agar semakin mengenal huruf Hijaiyah.';document.getElementById('quizNext').textContent='Kembali ke Peta';document.getElementById('quizNext').style.display='block';document.getElementById('winFinalScore').textContent=quizCorrect+' dari 10 benar';document.getElementById('winFinalMessage').textContent=quizCorrect===10?'Sempurna! Semua huruf dikenali dengan benar.':quizCorrect>=7?'Hebat! Kamu sudah mengenali banyak nama huruf.':'Terus berlatih mengenali nama huruf Hijaiyah, ya!';document.getElementById('winResult').classList.add('open');show('win')}
 
 
 // Misi 4 – Jembatan Urutan. Enam babak menyusun seluruh 29 huruf (5+5+5+5+5+4).
